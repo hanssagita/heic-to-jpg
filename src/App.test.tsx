@@ -1,8 +1,10 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import type { Channel } from '@tauri-apps/api/core';
 import userEvent from '@testing-library/user-event';
 import { mockIPC } from '@tauri-apps/api/mocks';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from './App';
+import type { BatchSummary, ConversionEvent, ConvertRequest } from './lib/tauri';
 
 describe('App', () => {
   beforeEach(() => window.localStorage.clear());
@@ -87,5 +89,85 @@ describe('App', () => {
     const alert = await screen.findByRole('alert');
     expect(alert).toHaveTextContent('Access denied');
     expect(alert).toHaveClass('wrap-break-word', 'text-error');
+  });
+
+  it('converts photos, retries failed, cancels, reveals, removes, and clears', async () => {
+    const user = userEvent.setup();
+    let run = 0;
+    let revealed = '';
+    let cancelled = false;
+    let finishDeferred: ((value: BatchSummary) => void) | undefined;
+    mockIPC((cmd, args) => {
+      if (cmd === 'plugin:dialog|open') return ['C:/trip'];
+      if (cmd === 'scan_inputs') {
+        return {
+          items: [
+            { sourcePath: 'C:/trip/a.HEIC', fileName: 'a.HEIC', sizeBytes: 1024, relativeDir: '' },
+            { sourcePath: 'C:/trip/b.HEIC', fileName: 'b.HEIC', sizeBytes: 2048, relativeDir: '' },
+          ],
+          skippedCount: 0,
+        };
+      }
+      if (cmd === 'start_conversion') {
+        run += 1;
+        const { request, onEvent } = args as {
+          request: ConvertRequest;
+          onEvent: Channel<ConversionEvent>;
+        };
+        if (run === 3) {
+          return new Promise<BatchSummary>((resolve) => {
+            finishDeferred = resolve;
+          });
+        }
+        for (const it of request.items) {
+          onEvent.onmessage({ type: 'itemStarted', id: it.id });
+          if (run === 1 && it.id === '2') {
+            onEvent.onmessage({ type: 'itemFailed', id: it.id, error: 'Damaged file' });
+          } else {
+            onEvent.onmessage({
+              type: 'itemCompleted',
+              id: it.id,
+              outputPath: `C:/trip/${it.id}.jpg`,
+              outputSizeBytes: 512,
+            });
+          }
+        }
+        return run === 1
+          ? { succeeded: 1, failed: 1, cancelled: 0 }
+          : { succeeded: 1, failed: 0, cancelled: 0 };
+      }
+      if (cmd === 'cancel_conversion') cancelled = true;
+      if (cmd === 'plugin:opener|reveal_item_in_dir') {
+        revealed = (args as { paths: string[] }).paths[0] ?? '';
+      }
+      return undefined;
+    });
+
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Add folder' }));
+    const convertBtn = await screen.findByRole('button', { name: 'Convert' });
+    expect(convertBtn).toHaveClass('bg-accent');
+    await user.click(convertBtn);
+    expect(await screen.findByText('Damaged file')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Show a.HEIC in folder' }));
+    expect(revealed).toBe('C:/trip/1.jpg');
+
+    await user.click(screen.getByRole('button', { name: 'Retry failed' }));
+    expect(await screen.findByRole('button', { name: 'Convert again' })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Convert again' }));
+    expect(await screen.findByRole('progressbar')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(cancelled).toBe(true);
+    await act(async () => {
+      finishDeferred?.({ succeeded: 0, failed: 0, cancelled: 2 });
+    });
+
+    await user.click(screen.getByRole('button', { name: 'Remove a.HEIC' }));
+    expect(screen.queryByText('a.HEIC')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Clear' }));
+    expect(
+      await screen.findByRole('heading', { name: 'Drop iPhone or iPad photos here' }),
+    ).toBeVisible();
   });
 });

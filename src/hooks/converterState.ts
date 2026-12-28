@@ -117,15 +117,17 @@ export function mergeScannedPhotos(
 export function countPhotos(items: QueuePhoto[]) {
   let savedCount = 0;
   let failedCount = 0;
+  let cancelledCount = 0;
   let completedCount = 0;
   for (const it of items) {
     if (it.status === 'saved') savedCount += 1;
     else if (it.status === 'failed') failedCount += 1;
+    else if (it.status === 'cancelled') cancelledCount += 1;
     if (it.status === 'saved' || it.status === 'failed' || it.status === 'cancelled') {
       completedCount += 1;
     }
   }
-  return { savedCount, failedCount, completedCount };
+  return { savedCount, failedCount, cancelledCount, completedCount };
 }
 
 export const errorMessage = (err: unknown): string =>

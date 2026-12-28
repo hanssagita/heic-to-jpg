@@ -1,10 +1,14 @@
+import { ActionBar } from './components/ActionBar';
 import { DropZone } from './components/DropZone';
+import { QueueList } from './components/QueueList';
 import { SettingsBar } from './components/SettingsBar';
 import { useConverter } from './hooks/useConverter';
 
 export function App() {
   const converter = useConverter();
   const hasItems = converter.items.length > 0;
+  const firstSavedPath =
+    converter.items.find((it) => it.status === 'saved' && it.outputPath)?.outputPath ?? null;
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -33,11 +37,30 @@ export function App() {
           onChooseOutputFolder={() => void converter.chooseOutputFolder()}
         />
 
-        {hasItems && (
-          <p role="status" className="num text-sm font-medium text-ink">
-            {converter.items.length} photo{converter.items.length === 1 ? '' : 's'} ready
-          </p>
-        )}
+        <QueueList
+          items={converter.items}
+          isConverting={converter.isConverting}
+          onRemove={converter.removeItem}
+          onReveal={(path) => void converter.revealPhoto(path)}
+        />
+
+        <ActionBar
+          total={converter.items.length}
+          completedCount={converter.completedCount}
+          savedCount={converter.savedCount}
+          failedCount={converter.failedCount}
+          cancelledCount={converter.cancelledCount}
+          isConverting={converter.isConverting}
+          isCancelling={converter.isCancelling}
+          isScanning={converter.isScanning}
+          summary={converter.summary}
+          firstSavedPath={firstSavedPath}
+          onConvert={() => void converter.convert()}
+          onCancel={() => void converter.cancel()}
+          onRetryFailed={() => void converter.retryFailed()}
+          onClear={converter.clearQueue}
+          onReveal={(path) => void converter.revealPhoto(path)}
+        />
 
         {converter.notice && (
           <p role="status" className="text-sm text-ink-2">
