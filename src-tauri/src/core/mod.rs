@@ -6,6 +6,7 @@
 //! can be unit-tested quickly with `cargo test`.
 
 pub mod decoder;
+pub mod encoder;
 pub mod exif;
 pub mod paths;
 pub mod scanner;
