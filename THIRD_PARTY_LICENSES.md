@@ -34,7 +34,7 @@ All active dependencies use permissive open-source licenses except `libheif` and
 - [x] Stage `heif.dll` and `libde265.dll` as replaceable dynamic libraries next to the app binary (`tauri.conf.json` `bundle.resources`).
 - [x] Add automated `dumpbin /DEPENDENTS` CI check asserting dynamic `heif.dll` import and blocking `x265*.dll`.
 - [x] Bundle LGPL-3.0 attribution notice & written source offer in installer (`src-tauri/resources/LICENSES.md`).
-- [ ] Show the same LGPL-3.0 attribution notice in the app About dialog (Phase 9).
+- [x] Show the same LGPL-3.0 attribution notice in the app About dialog (Phase 9).
 - [ ] Verify green Windows CI build & downloaded installer DLLs on Windows laptop (Phase 10).
 
 ### Patent Review Checkpoint (Pre-Launch)

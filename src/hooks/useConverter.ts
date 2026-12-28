@@ -174,7 +174,9 @@ export function useConverter() {
     setQuality: (q: number) => setSettings((p) => ({ ...p, quality: clampQuality(q) })),
     setOutputMode: (outputMode: OutputMode) => setSettings((p) => ({ ...p, outputMode })),
     removeItem: (id: string) => {
-      if (!busyRef.current) updateItems((p) => p.filter((it) => it.id !== id));
+      if (busyRef.current) return;
+      updateItems((p) => p.filter((it) => it.id !== id));
+      setSummary(null);
     },
     clearQueue: () => {
       if (busyRef.current) return;

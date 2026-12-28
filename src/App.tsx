@@ -1,3 +1,5 @@
+import { useRef, useState } from 'react';
+import { AboutDialog } from './components/AboutDialog';
 import { ActionBar } from './components/ActionBar';
 import { DropZone } from './components/DropZone';
 import { QueueList } from './components/QueueList';
@@ -6,16 +8,33 @@ import { useConverter } from './hooks/useConverter';
 
 export function App() {
   const converter = useConverter();
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const aboutBtnRef = useRef<HTMLButtonElement>(null);
   const hasItems = converter.items.length > 0;
   const firstSavedPath =
     converter.items.find((it) => it.status === 'saved' && it.outputPath)?.outputPath ?? null;
+
+  function closeAbout() {
+    setAboutOpen(false);
+    aboutBtnRef.current?.focus();
+  }
 
   return (
     <div className="flex min-h-screen flex-col">
       <header className="border-b border-rule">
         <div className="mx-auto flex h-14 w-full max-w-3xl items-center justify-between px-6">
           <h1 className="text-lg">HEIC to JPG</h1>
-          <p className="text-sm text-muted">Works offline</p>
+          <div className="flex items-center gap-3">
+            <p className="text-sm text-muted">Works offline</p>
+            <button
+              ref={aboutBtnRef}
+              type="button"
+              onClick={() => setAboutOpen(true)}
+              className="inline-flex h-11 cursor-pointer items-center rounded-pill px-3 text-sm font-medium text-ink-2 transition-[background-color,color,translate] duration-(--dur-micro) ease-out hover:bg-paper-2 hover:text-ink active:translate-y-px"
+            >
+              About
+            </button>
+          </div>
         </div>
       </header>
 
@@ -74,6 +93,8 @@ export function App() {
           </p>
         )}
       </main>
+
+      <AboutDialog open={aboutOpen} onClose={closeAbout} />
     </div>
   );
 }

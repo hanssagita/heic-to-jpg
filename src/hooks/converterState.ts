@@ -66,6 +66,7 @@ export function applyEvent(list: QueuePhoto[], event: ConversionEvent): QueuePho
         ? {
             ...it,
             status: 'saved',
+            error: undefined,
             outputPath: event.outputPath,
             outputSizeBytes: event.outputSizeBytes,
           }

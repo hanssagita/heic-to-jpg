@@ -170,4 +170,28 @@ describe('App', () => {
       await screen.findByRole('heading', { name: 'Drop iPhone or iPad photos here' }),
     ).toBeVisible();
   });
+
+  it('opens offline About dialog with LGPL notices and restores focus on close', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const aboutBtn = screen.getByRole('button', { name: 'About' });
+    await user.click(aboutBtn);
+    const dialog = screen.getByRole('dialog');
+    const closeBtn = screen.getByRole('button', { name: 'Close' });
+    expect(closeBtn).toHaveFocus();
+    expect(dialog).toHaveTextContent('heif.dll');
+    expect(dialog).toHaveTextContent('libde265.dll');
+    expect(dialog).toHaveTextContent('LGPL 3.0');
+    expect(dialog).toHaveTextContent('LICENSES.md');
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(aboutBtn).toHaveFocus();
+    await user.click(aboutBtn);
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(aboutBtn).toHaveFocus();
+    await user.click(aboutBtn);
+    await user.click(screen.getByRole('dialog').parentElement as HTMLElement);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
 });

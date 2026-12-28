@@ -3,7 +3,7 @@ import type { Channel } from '@tauri-apps/api/core';
 import { mockIPC } from '@tauri-apps/api/mocks';
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { BatchSummary, ConversionEvent, ConvertRequest } from '../lib/tauri';
-import { clampQuality } from './converterState';
+import { applyEvent, clampQuality } from './converterState';
 import { useConverter } from './useConverter';
 
 describe('useConverter', () => {
@@ -101,6 +101,20 @@ describe('useConverter', () => {
     });
     act(() => result.current.removeItem('1'));
     expect(result.current.items).toHaveLength(1);
+    expect(result.current.summary).toBeNull();
+    const cleared = applyEvent([{ ...result.current.items[0], error: 'old' }], {
+      type: 'itemCompleted',
+      id: result.current.items[0].id,
+      outputPath: 'x.jpg',
+      outputSizeBytes: 1,
+    });
+    expect(cleared[0].error).toBeUndefined();
+    expect(result.current.summary).toBeNull();
+    const cleared = applyEvent(
+      [{ ...result.current.items[0], error: 'old' }],
+      { type: 'itemCompleted', id: result.current.items[0].id, outputPath: 'x.jpg', outputSizeBytes: 1 },
+    );
+    expect(cleared[0].error).toBeUndefined();
     act(() => result.current.clearQueue());
     expect(result.current.items).toHaveLength(0);
   });
