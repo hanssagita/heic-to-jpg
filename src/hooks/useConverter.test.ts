@@ -109,12 +109,6 @@ describe('useConverter', () => {
       outputSizeBytes: 1,
     });
     expect(cleared[0].error).toBeUndefined();
-    expect(result.current.summary).toBeNull();
-    const cleared = applyEvent(
-      [{ ...result.current.items[0], error: 'old' }],
-      { type: 'itemCompleted', id: result.current.items[0].id, outputPath: 'x.jpg', outputSizeBytes: 1 },
-    );
-    expect(cleared[0].error).toBeUndefined();
     act(() => result.current.clearQueue());
     expect(result.current.items).toHaveLength(0);
   });

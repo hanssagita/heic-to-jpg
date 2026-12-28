@@ -5,6 +5,8 @@
 ## Where it lives
 
 - Rules: `design.md`
+- Components: `src/App.tsx`, `src/components/DropZone.tsx`, `src/components/SettingsBar.tsx`, `src/components/QueueList.tsx`, `src/components/ActionBar.tsx`, `src/components/AboutDialog.tsx`
+- Icons: `lucide-react` (ISC, always `aria-hidden="true"`, `currentColor`)
 - Tokens and base styles: `src/tokens.css`, `src/base.css`, imported by `src/index.css`
 - Fonts: imported in `src/main.tsx`
 - Checks: `scripts/vendor/hallmark/sloplint.mjs`, `src/design-system.test.ts`
