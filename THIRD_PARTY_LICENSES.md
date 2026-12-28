@@ -13,6 +13,8 @@ All dependencies currently included in the setup shell use permissive open-sourc
 | Schibsted Grotesk, Instrument Sans (Fontsource)                         | OFL-1.1                               | Bundled UI fonts                                  |
 | Hallmark linter (`scripts/vendor/hallmark/`)                            | MIT                                   | Build-time design check, not shipped              |
 | `serde` / `serde_json`                                                  | MIT / Apache-2.0                      | IPC serialization                                 |
+| `img-parts`                                                             | MIT / Apache-2.0                      | JPEG EXIF (APP1) and ICC (APP2) segment embedding |
+| `jpeg-encoder`                                                          | (MIT OR Apache-2.0) AND IJG           | Pure-Rust JPEG encoding                           |
 | `walkdir`                                                               | MIT / Unlicense                       | Recursive folder scanning (HEIC/HEIF discovery)   |
 | `tempfile` (dev-only)                                                   | MIT / Apache-2.0                      | Isolated temporary directories in unit tests      |
 | WebView2 Bootstrapper (Windows NSIS)                                    | Microsoft Proprietary Redistributable | Embedded installer bootstrapper for Windows 10/11 |
