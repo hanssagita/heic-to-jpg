@@ -13,6 +13,9 @@ All dependencies currently included in the setup shell use permissive open-sourc
 | Schibsted Grotesk, Instrument Sans (Fontsource)                         | OFL-1.1                               | Bundled UI fonts                                  |
 | Hallmark linter (`scripts/vendor/hallmark/`)                            | MIT                                   | Build-time design check, not shipped              |
 | `serde` / `serde_json`                                                  | MIT / Apache-2.0                      | IPC serialization                                 |
+| `libheif-rs`                                                            | MIT                                   | Safe Rust wrapper for dynamic `libheif`           |
+| `libheif` (dynamically linked)                                          | LGPL-3.0                              | HEIF container decoder (`heif.dll` on Windows)    |
+| `libde265` (dynamically linked)                                         | LGPL-3.0                              | HEVC decoder plugin (`libde265.dll` on Windows)   |
 | `img-parts`                                                             | MIT / Apache-2.0                      | JPEG EXIF (APP1) and ICC (APP2) segment embedding |
 | `jpeg-encoder`                                                          | (MIT OR Apache-2.0) AND IJG           | Pure-Rust JPEG encoding                           |
 | `rayon`                                                                 | MIT / Apache-2.0                      | Capped parallel batch execution                   |

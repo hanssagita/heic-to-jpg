@@ -9,5 +9,6 @@ pub mod batch;
 pub mod decoder;
 pub mod encoder;
 pub mod exif;
+pub mod libheif_decoder;
 pub mod paths;
 pub mod scanner;
