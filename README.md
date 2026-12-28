@@ -1,86 +1,78 @@
-# heic-to-jpg
+# HEIC to JPG
 
-Lightweight, offline **Windows HEIC to JPG** desktop app built with **Tauri v2** (React + TypeScript + Vite + Tailwind CSS v4 + Rust).
+Free, 100% offline **Windows HEIC to JPG** desktop converter built with **Tauri v2** (React 19 + TypeScript + Tailwind CSS v4 + Rust + `libheif`).
 
-> **Current milestone:** App setup & foundation shell (Hello World + IPC health check + unit tests + Windows NSIS CI). HEIC decoding and JPG conversion are intentionally deferred to the next implementation phase.
+No cloud uploads, no paywalls, no "Go Pro" locks, no daily limits. Everything runs locally on your PC, including machines without Microsoft's paid HEVC extension.
 
-## Prerequisites
+## Features
 
-- **Node.js** 20+ (LTS recommended) and `npm`
-- **Rust** stable toolchain via [`rustup`](https://rustup.rs/) (`rustfmt` and `clippy` pinned via `rust-toolchain.toml`)
-- **Platform requirements:**
-  - **Windows:** Microsoft Edge WebView2 (pre-installed on Windows 10/11) + Visual Studio Build Tools (C++ workload)
-  - **macOS (dev only):** Xcode Command Line Tools
+- **Single photos & nested folders** — drag and drop files or folders onto the window, or use native Windows pickers (`Add photos` / `Add folder`).
+- **Smart folder scanning** — recursively finds `.heic` / `.heif` photos (case-insensitive), skips `.MOV` (Live Photos), `.AAE`, `.JPG`, and duplicates, and mirrors subfolder structure when saving to a custom folder.
+- **Adjustable JPG quality** — slider from `60%` to `100%` (default `92%`), remembered locally.
+- **Safe, non-destructive saves** — never overwrites existing files (auto-renames `photo (1).jpg`, `photo (2).jpg`) and writes atomically via temp file + rename.
+- **Accurate photos** — preserves EXIF metadata (including `Date Taken`) with orientation normalized to prevent sideways portraits, and preserves embedded ICC color profiles (such as iPhone Display P3).
+- **Responsive batch conversion** — multi-threaded `rayon` pool capped at `max(1, cores - 1)` with live per-file progress, mid-batch `Cancel`, `Retry failed` / `Retry cancelled`, `Remove`, `Clear`, and one-click `Show in folder`.
+- **Offline `About` dialog** — displays version, offline guarantee, and LGPL 3.0 notices with zero external web links.
 
-> **macOS note:** If Homebrew `rust` is installed, it may shadow `~/.cargo/bin`. Prefix cargo commands with `PATH="$HOME/.cargo/bin:$PATH"` or unlink Homebrew Rust so `rustup` and `rust-toolchain.toml` are used.
+## Download & Install (Windows 10/11 64-bit)
+
+1. Download the `heic-to-jpg-windows-nsis` artifact (`*-setup.exe`) from GitHub **Actions** (or **Releases** once tagged).
+2. Run the installer (current-user mode, no administrator prompt required).
+3. **SmartScreen note:** Unsigned dev builds trigger a Windows SmartScreen prompt — click **More info → Run anyway** until code signing is added.
+4. Keep `heif.dll`, `libde265.dll`, and `LICENSES.md` alongside `heic-to-jpg.exe` (installed there automatically for LGPL-3.0 compliance).
+
+## Development Prerequisites
+
+- **Node.js** 20+ (LTS) and `npm`
+- **Rust** stable toolchain via [`rustup`](https://rustup.rs/) (`rust-version = "1.94"`)
+- **Native `libheif` (dynamic):**
+  - **macOS (dev):** `brew install libheif` (uses `pkg-config` automatically)
+  - **Windows:** Visual Studio Build Tools (C++ workload) + WebView2 + `vcpkg install "libheif[core,libde265]:x64-windows"` with `VCPKGRS_DYNAMIC=1` and `VCPKG_ROOT` set (avoid default features to exclude GPL `x265`)
+
+> **macOS note:** If Homebrew `rust` shadows `~/.cargo/bin`, prefix cargo commands with `PATH="$HOME/.cargo/bin:$PATH"`.
 
 ## Quick Start
 
 ```bash
-# Install frontend & Tauri CLI dependencies
+# Install frontend dependencies
 npm install
 
 # Run the desktop app in development mode
 npm run tauri dev
 ```
 
-## Testing & Quality Checks
+## Verification & Quality Checks
 
 ```bash
-# Frontend: typecheck, lint, format check, and Vitest unit tests
-npm run check
-
-# Individual frontend commands
-npm run typecheck
-npm run lint
-npm run format:check
-npm test
-
-# Backend (Rust): format, clippy, and unit tests
-cargo fmt --manifest-path src-tauri/Cargo.toml --check
-cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
-cargo test --manifest-path src-tauri/Cargo.toml
-```
-
-## AI-Assisted Development
-
-The repo is set up for AI coding agents. The agent works in a loop until an objective check passes, and stops after 4 failed attempts.
-
-```bash
-# Decides whether work is done: all frontend and Rust checks, plus a 200-line diff limit
+# Full gate (build, typecheck, lint, format, Hallmark design lint, Vitest, rustfmt, clippy, cargo test, diff budget)
 npm run verify
 
-# In Claude Code, or any agent that reads .agents/skills
-/loop-engineering Fix the health check button staying disabled after a failed call
+# CI frontend checks only
+npm run check
+
+# Individual Rust checks
+PATH="$HOME/.cargo/bin:$PATH" cargo fmt --manifest-path src-tauri/Cargo.toml --check
+PATH="$HOME/.cargo/bin:$PATH" cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
+PATH="$HOME/.cargo/bin:$PATH" cargo test --manifest-path src-tauri/Cargo.toml
 ```
 
-Give the loop a goal that a test can prove. Keep design choices and visual polish manual.
-
-| File                              | Purpose                                              |
-| --------------------------------- | ---------------------------------------------------- |
-| `AGENTS.md`                       | Rules and commands for every agent                   |
-| `LOOP.md`                         | Loop contract: boundaries, gate, and stop conditions |
-| `.ai-context/`                    | Decisions and feature notes kept between sessions    |
-| `.agents/skills/loop-engineering` | The `/loop-engineering` skill                        |
-| `.claude/`                        | Claude Code permissions, format hook, and checker    |
-
-UI work follows `design.md` (Hallmark theme "Dose"). `npm run verify` and `npm run check` fail on common generated-UI defaults; `npm run design` runs that check alone.
-
-The gate fails on a diff over 200 lines. Commit verified work, then start the next loop. For large changes you made by hand, use `npm run verify -- --no-budget`.
+UI work follows `design.md` (Hallmark theme "Dose"). `npm run verify` and `npm run check` enforce `src/tokens.css` colors, typography, and `sloplint` rules.
 
 ## Building the Windows Installer (NSIS `.exe`)
 
 ### Via GitHub Actions (recommended from macOS)
 
-1. Push to `main` (or trigger **Build Windows Installer** manually in the GitHub **Actions** tab).
-2. Download the `heic-to-jpg-windows-nsis` artifact (`*-setup.exe`).
-3. Install on Windows 10/11 (current-user mode, no admin UAC prompt required).
-
-> **SmartScreen note:** Until commercial code-signing is configured, Windows may display an unsigned app warning — click **More info → Run anyway** for personal dev testing.
+1. Open a PR or push to `main` (runs `ci.yml` on `ubuntu-latest` and `windows-latest`).
+2. Trigger **Build Windows Installer** (`build-windows.yml`) manually in GitHub **Actions** (or push to `main` / tag `v*`).
+3. Download the `heic-to-jpg-windows-nsis` artifact (`*-setup.exe`). The workflow stages `heif.dll` + `libde265.dll`, blocks any `*x265*.dll`, and verifies dynamic linkage via `dumpbin /DEPENDENTS`.
 
 ### Locally on Windows
 
-```bash
+```powershell
+$env:VCPKGRS_DYNAMIC = "1"
+$env:VCPKG_ROOT = "C:\vcpkg"
+& "$env:VCPKG_ROOT\vcpkg.exe" install "libheif[core,libde265]:x64-windows"
+Copy-Item "$env:VCPKG_ROOT\installed\x64-windows\bin\*.dll" "src-tauri\resources\" -Force
 npm run tauri build -- --bundles nsis
 ```
 
@@ -90,31 +82,25 @@ Output is written to `src-tauri/target/release/bundle/nsis/`.
 
 ```text
 heic-to-jpg/
-├── .github/workflows/       # CI checks & Windows NSIS installer builds
-├── .agents/, .claude/       # AI agent skill, checker, hook, and settings
-├── .ai-context/             # Decisions and feature notes for agents
-├── AGENTS.md, LOOP.md       # Agent rules and loop contract
-├── scripts/verify.mjs       # The pass/fail gate
-├── docs/architecture.md     # Architecture, IPC conventions, future HEIC lib plan
-├── src/                     # React + TypeScript + Tailwind v4 UI
-│   ├── lib/tauri.ts         # Centralized typed Tauri IPC client
-│   ├── test/setup.ts        # Vitest + Testing Library + mockIPC setup
-│   ├── App.tsx              # Setup shell UI
-│   └── App.test.tsx         # Frontend unit tests
+├── .github/workflows/       # CI checks & Windows NSIS build (vcpkg + dumpbin)
+├── src/                     # React 19 + TypeScript + Tailwind v4 (Hallmark Dose)
+│   ├── components/          # DropZone, SettingsBar, QueueList, ActionBar, AboutDialog
+│   ├── hooks/               # converterState.ts (pure helpers), useConverter.ts
+│   ├── lib/tauri.ts         # Sole typed @tauri-apps/* IPC & plugin boundary
+│   ├── tokens.css, base.css # Locked Hallmark Dose tokens & Floor rules
+│   ├── App.tsx, App.test.tsx
 ├── src-tauri/               # Tauri v2 Rust backend
-│   ├── capabilities/        # Tauri window permission capabilities
-│   ├── icons/               # Multi-size PNG/ICO/ICNS app icons
-│   ├── src/
-│   │   ├── commands/        # Thin Tauri IPC command adapters
-│   │   ├── core/            # Reserved pure-Rust conversion engine boundary
-│   │   ├── lib.rs           # App builder & command registration
-│   │   └── main.rs          # Desktop binary entry point
-│   ├── Cargo.toml
-│   └── tauri.conf.json      # Window & Windows NSIS installer config
-├── rust-toolchain.toml      # Pinned Rust channel & components
-└── THIRD_PARTY_LICENSES.md  # License inventory & future LGPL-3.0 rules
+│   ├── capabilities/        # Least-privilege dialog:allow-open + opener reveal
+│   ├── resources/           # LICENSES.md (+ CI-staged Windows DLLs, gitignored)
+│   ├── src/commands/        # Thin async adapters (health.rs, convert.rs)
+│   ├── src/core/            # Pure Rust engine (scanner, paths, decoder, exif, encoder, batch, libheif_decoder)
+│   ├── tests/fixtures/      # Real 17x13 odd-width sample.heic integration fixture
+│   └── tauri.conf.json      # Window & NSIS installer bundle config
+├── design.md                # Locked design system rules
+├── THIRD_PARTY_LICENSES.md  # Active licenses & LGPL-3.0 compliance checklist
+└── scripts/verify.mjs       # Unified pass/fail gate
 ```
 
 ## License & Compliance
 
-See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) for current dependency licenses and upcoming LGPL-3.0 / HEVC compliance requirements before commercial distribution.
+See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) and [src-tauri/resources/LICENSES.md](src-tauri/resources/LICENSES.md). `libheif` (`heif.dll`) and `libde265` (`libde265.dll`) are dynamically linked under **LGPL-3.0-or-later** without GPL `x265`.

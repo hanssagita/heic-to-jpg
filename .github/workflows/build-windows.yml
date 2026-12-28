@@ -10,6 +10,9 @@ jobs:
   build-windows:
     name: Windows NSIS (x64)
     runs-on: windows-latest
+    env:
+      VCPKGRS_DYNAMIC: 1
+      VCPKG_ROOT: C:\vcpkg
     steps:
       - uses: actions/checkout@v4
 
@@ -27,11 +30,44 @@ jobs:
         with:
           workspaces: './src-tauri -> target'
 
+      - name: Cache vcpkg libheif (dynamic x64-windows)
+        uses: actions/cache@v4
+        with:
+          path: C:/vcpkg/installed
+          key: vcpkg-windows-libheif-libde265-v1
+
+      - name: Install libheif and libde265 and stage runtime DLLs
+        shell: pwsh
+        run: |
+          & "$env:VCPKG_ROOT\vcpkg.exe" install "libheif[core,libde265]:x64-windows"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $bin = "$env:VCPKG_ROOT\installed\x64-windows\bin"
+          if (Get-ChildItem -Path $bin -Filter "*x265*.dll" -ErrorAction SilentlyContinue) {
+            throw "Unexpected GPL x265 DLL detected in $bin"
+          }
+          Copy-Item "$bin\*.dll" "src-tauri\resources\" -Force
+          if (-not (Test-Path "src-tauri\resources\heif.dll")) { throw "heif.dll missing" }
+          if (-not (Test-Path "src-tauri\resources\libde265.dll")) { throw "libde265.dll missing" }
+
       - name: Install frontend dependencies
         run: npm ci
 
       - name: Build NSIS installer
         run: npm run tauri build -- --bundles nsis
+
+      - name: Verify dynamic LGPL linkage with dumpbin
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          $dumpbin = Get-ChildItem "$vs\VC\Tools\MSVC" -Recurse -Filter "dumpbin.exe" | Select-Object -First 1 -ExpandProperty FullName
+          if (-not $dumpbin) { throw "dumpbin.exe not found" }
+          $exeDeps = & $dumpbin /DEPENDENTS "src-tauri\target\release\heic-to-jpg.exe"
+          $exeDeps | Write-Host
+          if (-not ($exeDeps -match "heif\.dll")) { throw "Expected dynamic import of heif.dll" }
+          if ($exeDeps -match "x265") { throw "Unexpected x265 import in heic-to-jpg.exe" }
+          $heifDeps = & $dumpbin /DEPENDENTS "src-tauri\resources\heif.dll"
+          $heifDeps | Write-Host
+          if ($heifDeps -match "x265") { throw "Unexpected x265 import in heif.dll" }
 
       - name: Upload Windows installer artifact
         uses: actions/upload-artifact@v4
