@@ -10,6 +10,8 @@ All dependencies currently included in the setup shell use permissive open-sourc
 | React / React DOM                                                       | MIT                                   | UI library                                        |
 | Vite / Vitest                                                           | MIT                                   | Build tool & unit test runner                     |
 | Tailwind CSS v4                                                         | MIT                                   | Styling                                           |
+| Schibsted Grotesk, Instrument Sans (Fontsource)                         | OFL-1.1                               | Bundled UI fonts                                  |
+| Hallmark linter (`scripts/vendor/hallmark/`)                            | MIT                                   | Build-time design check, not shipped              |
 | `serde` / `serde_json`                                                  | MIT / Apache-2.0                      | IPC serialization                                 |
 | WebView2 Bootstrapper (Windows NSIS)                                    | Microsoft Proprietary Redistributable | Embedded installer bootstrapper for Windows 10/11 |
 

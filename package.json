@@ -14,10 +14,13 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm test",
-    "verify": "node scripts/verify.mjs"
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run design && npm test",
+    "verify": "node scripts/verify.mjs",
+    "design": "node scripts/vendor/hallmark/sloplint.mjs src index.html --scope app --genre modern-minimal"
   },
   "dependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource-variable/schibsted-grotesk": "^6.0.1",
     "@tauri-apps/api": "^2.13.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

@@ -1,1 +1,8 @@
-@import 'tailwindcss';
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Dose (by request)
+ * nav: top bar · signature: the connection check · states: idle, loading, connected, error · dose: white
+ * axes: light/grotesk-sans/chromatic-green · posture: committed · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S3 R4 V3 · weakest: S, the shell has no queue yet, so copy says so plainly */
+@import 'tailwindcss' source('.');
+@source '../index.html';
+@import './tokens.css';
+@import './base.css' layer(base);

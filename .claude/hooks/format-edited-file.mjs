@@ -1,8 +1,9 @@
-// PostToolUse hook: formats the file Claude just edited so the format lanes stay green.
+// PostToolUse hook: formats the file Claude just edited, then design-checks UI files.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { join, resolve, sep } from 'node:path';
+import { join, relative, resolve, sep } from 'node:path';
+import { DESIGN_LINT } from '../../scripts/verify.mjs';
 
 // Real paths, so a symlinked or differently cased project path still matches.
 const root = realpathSync.native(resolve(import.meta.dirname, '../..'));
@@ -31,5 +32,17 @@ if (file?.startsWith(root + sep)) {
   } else {
     const prettier = join(root, 'node_modules/prettier/bin/prettier.cjs');
     run(process.execPath, [prettier, '--write', '--ignore-unknown', '--log-level=warn', file]);
+    if (/^(index\.html|src[\\/].+\.(tsx|css))$/.test(relative(root, file))) checkDesign();
   }
+}
+
+// Advice, not a block: the findings reach Claude while the screen is still being written.
+function checkDesign() {
+  const { status, stdout, stderr } = spawnSync(process.execPath, DESIGN_LINT, {
+    cwd: root,
+    encoding: 'utf8',
+  });
+  if (status === 0) return;
+  console.error(`Design check failed. Follow design.md.\n${stdout || stderr}`);
+  process.exitCode = 2;
 }

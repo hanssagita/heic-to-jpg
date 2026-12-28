@@ -25,11 +25,19 @@ Offline Windows HEIC → JPG desktop app: Tauri v2, React 19 + TypeScript, Rust.
 
 More detail: `docs/architecture.md`.
 
+## Design
+
+- `design.md` is the locked design system. Read it before any UI change.
+- Colours, fonts, radii, and shadows come from `src/tokens.css`. No literal colours and no default Tailwind palette (`bg-slate-900`).
+- Changing an existing screen: follow `design.md`. A new screen or component: use the Hallmark skill (app-screen scope) if it is installed; it reads `design.md`.
+- Fonts are bundled. Never add a web font link or any remote asset.
+- `npm run verify` runs the design check. Fix findings; do not add a `Hallmark · waive` comment without a human's approval.
+
 ## Ask a Human First
 
 - Adding a dependency. Check `THIRD_PARTY_LICENSES.md`; LGPL libraries must be linked dynamically.
 - Editing `.github/workflows/`, `src-tauri/tauri.conf.json`, or `src-tauri/capabilities/`.
-- Editing what the gate relies on: `scripts/verify.mjs`, `package.json` scripts, lint, format, type, or test config, `.gitignore`, `.gitattributes`, or `.claude/`.
+- Editing what the gate relies on: `scripts/verify.mjs`, `package.json` scripts, lint, format, type, or test config, `.gitignore`, `.gitattributes`, `scripts/vendor/`, or `.claude/`.
 - Weakening, skipping, or deleting a test to get a green gate.
 - Committing or pushing. A push to `main` builds the Windows installer.
 
