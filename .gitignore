@@ -6,6 +6,7 @@ dist/
 coverage/
 src-tauri/target/
 src-tauri/gen/schemas/
+src-tauri/resources/*.dll
 
 # OS & editor artifacts
 .DS_Store

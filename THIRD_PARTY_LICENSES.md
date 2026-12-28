@@ -1,8 +1,8 @@
 # Third-Party Licenses & Compliance Notes
 
-## Current Dependencies (Setup Phase)
+## Current Dependencies
 
-All dependencies currently included in the setup shell use permissive open-source licenses suitable for commercial desktop software:
+All active dependencies use permissive open-source licenses except `libheif` and `libde265`, which are dynamically linked under `LGPL-3.0-or-later`:
 
 | Component                                                               | License                               | Role                                              |
 | ----------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------- |
@@ -14,33 +14,26 @@ All dependencies currently included in the setup shell use permissive open-sourc
 | Hallmark linter (`scripts/vendor/hallmark/`)                            | MIT                                   | Build-time design check, not shipped              |
 | `serde` / `serde_json`                                                  | MIT / Apache-2.0                      | IPC serialization                                 |
 | `libheif-rs`                                                            | MIT                                   | Safe Rust wrapper for dynamic `libheif`           |
-| `libheif` (dynamically linked)                                          | LGPL-3.0                              | HEIF container decoder (`heif.dll` on Windows)    |
-| `libde265` (dynamically linked)                                         | LGPL-3.0                              | HEVC decoder plugin (`libde265.dll` on Windows)   |
+| `libheif` (dynamically linked)                                          | LGPL-3.0-or-later                     | HEIF container decoder (`heif.dll` on Windows)    |
+| `libde265` (dynamically linked)                                         | LGPL-3.0-or-later                     | HEVC decoder plugin (`libde265.dll` on Windows)   |
 | `img-parts`                                                             | MIT / Apache-2.0                      | JPEG EXIF (APP1) and ICC (APP2) segment embedding |
 | `jpeg-encoder`                                                          | (MIT OR Apache-2.0) AND IJG           | Pure-Rust JPEG encoding                           |
-| `rayon`                                                                 | MIT / Apache-2.0                      | Capped parallel batch execution                   |
+| `rayon` / `rayon-core`                                                  | MIT / Apache-2.0                      | Capped parallel batch execution                   |
 | `walkdir`                                                               | MIT / Unlicense                       | Recursive folder scanning (HEIC/HEIF discovery)   |
 | `tempfile` (dev-only)                                                   | MIT / Apache-2.0                      | Isolated temporary directories in unit tests      |
 | WebView2 Bootstrapper (Windows NSIS)                                    | Microsoft Proprietary Redistributable | Embedded installer bootstrapper for Windows 10/11 |
 
-## Planned Dependencies (Conversion Implementation Phase)
+## LGPL-3.0 Compliance Notes (`libheif` / `libde265`)
 
-The following libraries are planned for the offline HEIC-to-JPG feature phase and are **not yet bundled**:
-
-| Component                    | License                         | Commercial Compliance Requirement                                                                                                   |
-| ---------------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `libheif-rs`                 | MIT                             | Permissive Rust binding wrapper                                                                                                     |
-| `libheif`                    | LGPL-3.0                        | **Must dynamically link (`libheif.dll`)** side-by-side in Tauri `bundle.resources` — do not statically link in closed-source builds |
-| `libde265`                   | LGPL-3.0                        | **Must dynamically link (`libde265.dll`)** side-by-side with `libheif.dll`                                                          |
-| `image` / `jpeg-encoder`     | MIT / Apache-2.0                | JPEG encoding                                                                                                                       |
-| `kamadak-exif` / `img-parts` | BSD-2-Clause / MIT / Apache-2.0 | Optional EXIF metadata preservation                                                                                                 |
+`libheif` (`heif.dll`) and `libde265` (`libde265.dll`) are installed via `vcpkg install "libheif[core,libde265]:x64-windows"` (no GPL `x265` encoder) and shipped dynamically in `src-tauri/resources/` next to `heic-to-jpg.exe`.
 
 ### LGPL-3.0 Checklist (Required Before Shipping `libheif`)
 
-- [ ] Distribute `libheif.dll` and `libde265.dll` as replaceable dynamic libraries next to the app binary.
-- [ ] Verify with `dumpbin /dependents` (or Dependencies) that the `.exe` does not statically embed LGPL object code.
-- [ ] Bundle full LGPL-3.0 license text and attribution notices in the installer and app About view.
-- [ ] Provide corresponding unmodified library source (or written offer) per LGPL-3.0 terms.
+- [x] Stage `heif.dll` and `libde265.dll` as replaceable dynamic libraries next to the app binary (`tauri.conf.json` `bundle.resources`).
+- [x] Add automated `dumpbin /DEPENDENTS` CI check asserting dynamic `heif.dll` import and blocking `x265*.dll`.
+- [x] Bundle LGPL-3.0 attribution notice & written source offer in installer (`src-tauri/resources/LICENSES.md`).
+- [ ] Show the same LGPL-3.0 attribution notice in the app About dialog (Phase 9).
+- [ ] Verify green Windows CI build & downloaded installer DLLs on Windows laptop (Phase 10).
 
 ### Patent Review Checkpoint (Pre-Launch)
 
