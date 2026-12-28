@@ -1,27 +1,132 @@
+<div align="center">
+
 # HEIC to JPG
 
-Free, 100% offline **Windows HEIC to JPG** desktop converter built with **Tauri v2** (React 19 + TypeScript + Tailwind CSS v4 + Rust + `libheif`).
+### **Stop paying to open iPhone photos on Windows.**
 
-No cloud uploads, no paywalls, no "Go Pro" locks, no daily limits. Everything runs locally on your PC, including machines without Microsoft's paid HEVC extension.
+A tiny **4.6 MB**, **100% free**, **100% offline** HEIC-to-JPG converter built with **Rust & Tauri v2**.<br />
+No paywalls. No "Go Pro" traps. No cloud uploads. Just drag, drop, done.
 
-## Features
+<p>
+  <a href="https://github.com/hanssagita/heic-to-jpg/releases/latest">
+    <img src="https://img.shields.io/badge/Download%20for%20Windows-4.6%20MB%20%C2%B7%20Free%20Forever-1f8a5b?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows — 4.6 MB Free Forever" />
+  </a>
+</p>
 
-- **Single photos & nested folders** — drag and drop files or folders onto the window, or use native Windows pickers (`Add photos` / `Add folder`).
-- **Smart folder scanning** — recursively finds `.heic` / `.heif` photos (case-insensitive), skips `.MOV` (Live Photos), `.AAE`, `.JPG`, and duplicates, and mirrors subfolder structure when saving to a custom folder.
-- **Adjustable JPG quality** — slider from `60%` to `100%` (default `92%`), remembered locally.
-- **Safe, non-destructive saves** — never overwrites existing files (auto-renames `photo (1).jpg`, `photo (2).jpg`) and writes atomically via temp file + rename.
-- **Accurate photos** — preserves EXIF metadata (including `Date Taken`) with orientation normalized to prevent sideways portraits, and preserves embedded ICC color profiles (such as iPhone Display P3).
-- **Responsive batch conversion** — multi-threaded `rayon` pool capped at `max(1, cores - 1)` with live per-file progress, mid-batch `Cancel`, `Retry failed` / `Retry cancelled`, `Remove`, `Clear`, and one-click `Show in folder`.
-- **Offline `About` dialog** — displays version, offline guarantee, and LGPL 3.0 notices with zero external web links.
+<p>
+  <a href="https://github.com/hanssagita/heic-to-jpg/releases/latest"><img src="https://img.shields.io/github/v/release/hanssagita/heic-to-jpg?label=release&color=1f8a5b" alt="Latest release" /></a>
+  <a href="https://github.com/hanssagita/heic-to-jpg/releases"><img src="https://img.shields.io/github/downloads/hanssagita/heic-to-jpg/total?color=1f8a5b" alt="Total downloads" /></a>
+  <img src="https://img.shields.io/badge/installer-4.6%20MB-1f8a5b" alt="Installer size 4.6 MB" />
+  <img src="https://img.shields.io/badge/privacy-100%25%20offline-0f172a" alt="100% offline" />
+  <img src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078d4" alt="Windows 10/11 x64" />
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/hanssagita/heic-to-jpg?color=1f8a5b" alt="MIT License" /></a>
+  <a href="https://github.com/hanssagita/heic-to-jpg/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/hanssagita/heic-to-jpg/ci.yml?branch=main&label=CI" alt="CI status" /></a>
+</p>
 
-## Download & Install (Windows 10/11 64-bit)
+<br />
 
-1. Download the `heic-to-jpg-windows-nsis` artifact (`*-setup.exe`) from GitHub **Actions** (or **Releases** once tagged).
-2. Run the installer (current-user mode, no administrator prompt required).
-3. **SmartScreen note:** Unsigned dev builds trigger a Windows SmartScreen prompt — click **More info → Run anyway** until code signing is added.
-4. Keep `heif.dll`, `libde265.dll`, and `LICENSES.md` alongside `heic-to-jpg.exe` (installed there automatically for LGPL-3.0 compliance).
+<img src="docs/screenshots/app-home.jpg" alt="HEIC to JPG Windows app home screen showing drag-and-drop area, quality slider, and destination controls" width="720" />
 
-## Development Prerequisites
+</div>
+
+---
+
+## Why People Switch
+
+Tired of hitting a paywall just to view photos from your own iPhone? Or nervously uploading family photos to random ad-filled websites?
+
+| Feature              | **HEIC to JPG (This App)** | Paid Desktop Converters | Free Online Websites | Microsoft HEVC Codec |
+| -------------------- | :------------------------: | :---------------------: | :------------------: | :------------------: |
+| **Price**            |      **Free forever**      |    `$9 – $30` / Pro     |  Free (ads / caps)   | `$0.99` (per store)  |
+| **100% Offline**     | **Yes (0 network perms)**  |         Varies          |  **No (uploads!)**   |         Yes          |
+| **Installer Size**   |         **4.6 MB**         |      50 – 200+ MB       |         N/A          |   Store dependency   |
+| **Batch Folders**    |     **Unlimited free**     |   Often locked to Pro   |     Strict caps      |    Manual Save As    |
+| **No "Go Pro" Nags** |          **Yes**           |           No            |          No          |         Yes          |
+| **Open Source**      |    **Yes (MIT + LGPL)**    |           No            |          No          |          No          |
+
+---
+
+## What You Actually Get
+
+### Smooth batch conversion for single photos or entire folders
+
+Drop individual `.heic` / `.heif` photos or an entire nested iPhone backup folder onto the window. It scans recursively, skips `.MOV` (Live Photos), `.AAE`, `.JPG`, and duplicates automatically, and mirrors your subfolder structure when saving to a custom folder.
+
+<p align="center">
+  <img src="docs/screenshots/batch-queue.jpg" alt="HEIC to JPG active batch queue with multiple iPhone HEIC photos ready to convert" width="680" />
+</p>
+
+- **Fast multi-core engine:** Parallel Rust processing capped at `max(1, cores - 1)` so your PC stays responsive while converting big folders.
+- **Photos look right the first time:** Preserves EXIF metadata (including `Date Taken`), normalizes orientation so portraits never turn sideways, and keeps embedded ICC color profiles (such as iPhone Display P3).
+- **Safe, non-destructive saves:** Never overwrites originals (auto-renames `photo (1).jpg`, `photo (2).jpg`) and writes atomically via temp file + rename.
+- **Full control:** Adjustable JPG quality slider (`60%–100%`, default `92%`, remembered locally), live progress, mid-batch `Cancel`, `Retry failed` / `Retry cancelled`, `Remove`, `Clear`, and one-click `Show in folder`.
+
+### Ridiculously tiny — 4.6 MB installer, zero bloat
+
+Built with native **Rust + Tauri v2** (using Windows WebView2 instead of shipping a second Chrome browser like Electron). The entire Windows installer is **4,703 KB (~4.6 MB)** — roughly 11–43× smaller than typical desktop converters.
+
+<p align="center">
+  <img src="docs/screenshots/installer-size-4-6mb.jpg" alt="Windows installer file HEIC to JPG_0.1.0_x64-setup.exe showing 4,703 KB size" width="760" />
+</p>
+
+### Verifiably offline — zero uploads, zero tracking
+
+Turn your Wi-Fi off and it works identically. Even the built-in `About` dialog contains zero external links, and the Tauri capability manifest ([`src-tauri/capabilities/default.json`](src-tauri/capabilities/default.json)) grants **zero network permissions**. Read the full breakdown in [`SECURITY.md`](SECURITY.md).
+
+<p align="center">
+  <img src="docs/screenshots/about-offline-lgpl.jpg" alt="Offline About dialog displaying version 0.1.0, offline guarantee, and LGPL 3.0 open-source license notices" width="660" />
+</p>
+
+---
+
+## Install in 30 Seconds (Windows 10/11, 64-bit)
+
+1. Click **[Download Latest Release](https://github.com/hanssagita/heic-to-jpg/releases/latest)** and download `HEIC to JPG_0.1.0_x64-setup.exe` (**no GitHub account required**).
+2. Run the installer. It installs in current-user mode with **no administrator prompt**.
+3. If Windows SmartScreen appears, click **More info → Run anyway** (why? see below).
+
+### Verify download integrity (optional)
+
+Every GitHub Release includes `SHA256SUMS.txt` generated directly by GitHub Actions. Check your file in PowerShell:
+
+```powershell
+Get-FileHash ".\HEIC to JPG_0.1.0_x64-setup.exe" -Algorithm SHA256
+```
+
+Match the hash against `SHA256SUMS.txt` on the same Release page.
+
+> **Important:** Keep `heif.dll`, `libde265.dll`, and `LICENSES.md` in the same folder as `heic-to-jpg.exe` (the installer places them there automatically for LGPL-3.0 compliance).
+
+---
+
+## FAQ
+
+**Why is it completely free?**
+Opening photos from your own phone shouldn't cost a subscription. This is an open-source MIT project built to stay free, clean, and ad-free.
+
+**Do I need to buy Microsoft's `$0.99` HEVC Video Extension?**
+No. It bundles dynamically linked open-source `libheif` and `libde265` decoders, so it works out of the box on clean Windows 10/11 PCs.
+
+**Why does Windows SmartScreen show a warning?**
+EV code-signing certificates cost hundreds of dollars per year. Until signing is added, Windows shows a standard warning for unsigned open-source installers from new publishers. You can inspect every line of code, verify `SHA256SUMS.txt`, or build it yourself via GitHub Actions.
+
+**Does it ever upload my photos?**
+Never. There are no HTTP clients, analytics SDKs, update checkers, or network permissions anywhere in the app. See [`SECURITY.md`](SECURITY.md).
+
+**Will it overwrite or delete my original HEIC photos?**
+No. Originals are never modified or deleted. Name conflicts automatically become `photo (1).jpg`, `photo (2).jpg`.
+
+**What about macOS or Linux?**
+macOS already opens and converts HEIC natively in Preview and Finder, so v1 focuses on Windows 10/11 where the pain point is sharpest. The codebase itself is cross-platform Rust + Tauri v2, and community PRs for macOS/Linux packaging are welcome!
+
+---
+
+## For Developers & Contributors
+
+<details>
+<summary><strong>Click to expand prerequisites, quick start, tests, and local Windows build</strong></summary>
+
+### Prerequisites
 
 - **Node.js** 20+ (LTS) and `npm`
 - **Rust** stable toolchain via [`rustup`](https://rustup.rs/) (`rust-version = "1.94"`)
@@ -31,17 +136,14 @@ No cloud uploads, no paywalls, no "Go Pro" locks, no daily limits. Everything ru
 
 > **macOS note:** If Homebrew `rust` shadows `~/.cargo/bin`, prefix cargo commands with `PATH="$HOME/.cargo/bin:$PATH"`.
 
-## Quick Start
+### Quick Start
 
 ```bash
-# Install frontend dependencies
 npm install
-
-# Run the desktop app in development mode
 npm run tauri dev
 ```
 
-## Verification & Quality Checks
+### Verification Gate
 
 ```bash
 # Full gate (build, typecheck, lint, format, Hallmark design lint, Vitest, rustfmt, clippy, cargo test, diff budget)
@@ -49,24 +151,11 @@ npm run verify
 
 # CI frontend checks only
 npm run check
-
-# Individual Rust checks
-PATH="$HOME/.cargo/bin:$PATH" cargo fmt --manifest-path src-tauri/Cargo.toml --check
-PATH="$HOME/.cargo/bin:$PATH" cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
-PATH="$HOME/.cargo/bin:$PATH" cargo test --manifest-path src-tauri/Cargo.toml
 ```
 
-UI work follows `design.md` (Hallmark theme "Dose"). `npm run verify` and `npm run check` enforce `src/tokens.css` colors, typography, and `sloplint` rules.
+UI work follows [`design.md`](design.md) (Hallmark theme "Dose") and `src/tokens.css`.
 
-## Building the Windows Installer (NSIS `.exe`)
-
-### Via GitHub Actions (recommended from macOS)
-
-1. Open a PR or push to `main` (runs `ci.yml` on `ubuntu-latest` and `windows-latest`).
-2. Trigger **Build Windows Installer** (`build-windows.yml`) manually in GitHub **Actions** (or push to `main` / tag `v*`).
-3. Download the `heic-to-jpg-windows-nsis` artifact (`*-setup.exe`). The workflow stages `heif.dll` + `libde265.dll`, blocks any `*x265*.dll`, and verifies dynamic linkage via `dumpbin /DEPENDENTS`.
-
-### Locally on Windows
+### Build Windows NSIS Installer Locally
 
 ```powershell
 $env:VCPKGRS_DYNAMIC = "1"
@@ -76,31 +165,38 @@ Copy-Item "$env:VCPKG_ROOT\installed\x64-windows\bin\*.dll" "src-tauri\resources
 npm run tauri build -- --bundles nsis
 ```
 
-Output is written to `src-tauri/target/release/bundle/nsis/`.
-
-## Project Structure
+### Project Structure
 
 ```text
 heic-to-jpg/
-├── .github/workflows/       # CI checks & Windows NSIS build (vcpkg + dumpbin)
+├── .github/                 # CI, Release automation, Issue & PR templates
+├── docs/                    # architecture.md, screenshots/, social-preview.png
 ├── src/                     # React 19 + TypeScript + Tailwind v4 (Hallmark Dose)
 │   ├── components/          # DropZone, SettingsBar, QueueList, ActionBar, AboutDialog
 │   ├── hooks/               # converterState.ts (pure helpers), useConverter.ts
 │   ├── lib/tauri.ts         # Sole typed @tauri-apps/* IPC & plugin boundary
-│   ├── tokens.css, base.css # Locked Hallmark Dose tokens & Floor rules
-│   ├── App.tsx, App.test.tsx
+│   └── tokens.css, base.css # Locked Hallmark Dose tokens & Floor rules
 ├── src-tauri/               # Tauri v2 Rust backend
-│   ├── capabilities/        # Least-privilege dialog:allow-open + opener reveal
+│   ├── capabilities/        # Least-privilege permissions (zero network)
 │   ├── resources/           # LICENSES.md (+ CI-staged Windows DLLs, gitignored)
 │   ├── src/commands/        # Thin async adapters (health.rs, convert.rs)
 │   ├── src/core/            # Pure Rust engine (scanner, paths, decoder, exif, encoder, batch, libheif_decoder)
-│   ├── tests/fixtures/      # Real 17x13 odd-width sample.heic integration fixture
-│   └── tauri.conf.json      # Window & NSIS installer bundle config
-├── design.md                # Locked design system rules
-├── THIRD_PARTY_LICENSES.md  # Active licenses & LGPL-3.0 compliance checklist
+│   └── tests/fixtures/      # Real 17x13 odd-width sample.heic integration fixture
 └── scripts/verify.mjs       # Unified pass/fail gate
 ```
 
-## License & Compliance
+</details>
 
-See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) and [src-tauri/resources/LICENSES.md](src-tauri/resources/LICENSES.md). `libheif` (`heif.dll`) and `libde265` (`libde265.dll`) are dynamically linked under **LGPL-3.0-or-later** without GPL `x265`.
+---
+
+## Contributing & License
+
+- **Contributions welcome!** See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CHANGELOG.md`](CHANGELOG.md).
+- **Security & privacy:** See [`SECURITY.md`](SECURITY.md).
+- **License:** Application source code is licensed under the **[MIT License](LICENSE)**.
+- **Third-party libraries:** `libheif` (`heif.dll`) and `libde265` (`libde265.dll`) are dynamically linked under **LGPL-3.0-or-later** without GPL `x265`. See [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) and [`src-tauri/resources/LICENSES.md`](src-tauri/resources/LICENSES.md).
+
+<div align="center">
+  <br />
+  <strong>Saved you from a paywall or a sketchy upload site? Give the repo a ⭐ so more people find it.</strong>
+</div>
