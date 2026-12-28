@@ -18,6 +18,8 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 img-parts = "0.4"
 jpeg-encoder = "0.6"
+rayon = "~1.10"
+rayon-core = "=1.12.1"
 walkdir = "2"
 
 [dev-dependencies]

@@ -15,6 +15,7 @@ All dependencies currently included in the setup shell use permissive open-sourc
 | `serde` / `serde_json`                                                  | MIT / Apache-2.0                      | IPC serialization                                 |
 | `img-parts`                                                             | MIT / Apache-2.0                      | JPEG EXIF (APP1) and ICC (APP2) segment embedding |
 | `jpeg-encoder`                                                          | (MIT OR Apache-2.0) AND IJG           | Pure-Rust JPEG encoding                           |
+| `rayon`                                                                 | MIT / Apache-2.0                      | Capped parallel batch execution                   |
 | `walkdir`                                                               | MIT / Unlicense                       | Recursive folder scanning (HEIC/HEIF discovery)   |
 | `tempfile` (dev-only)                                                   | MIT / Apache-2.0                      | Isolated temporary directories in unit tests      |
 | WebView2 Bootstrapper (Windows NSIS)                                    | Microsoft Proprietary Redistributable | Embedded installer bootstrapper for Windows 10/11 |
@@ -30,7 +31,6 @@ The following libraries are planned for the offline HEIC-to-JPG feature phase an
 | `libde265`                   | LGPL-3.0                        | **Must dynamically link (`libde265.dll`)** side-by-side with `libheif.dll`                                                          |
 | `image` / `jpeg-encoder`     | MIT / Apache-2.0                | JPEG encoding                                                                                                                       |
 | `kamadak-exif` / `img-parts` | BSD-2-Clause / MIT / Apache-2.0 | Optional EXIF metadata preservation                                                                                                 |
-| `rayon`                      | MIT / Apache-2.0                | Bounded parallel batch processing                                                                                                   |
 
 ### LGPL-3.0 Checklist (Required Before Shipping `libheif`)
 

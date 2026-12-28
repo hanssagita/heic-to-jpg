@@ -5,6 +5,7 @@
 //! JPEG encoding, EXIF preservation, and capped `rayon` batch execution)
 //! can be unit-tested quickly with `cargo test`.
 
+pub mod batch;
 pub mod decoder;
 pub mod encoder;
 pub mod exif;
