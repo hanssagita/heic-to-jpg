@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest an improvement while keeping the app free, tiny, and offline
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This app stays **100% free, 100% offline, and intentionally simple**. Tell us the problem you are trying to solve first.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you facing?
+      placeholder: Describe the workflow gap or pain point.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      placeholder: What should happen instead?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      placeholder: Optional examples or alternatives you tried.

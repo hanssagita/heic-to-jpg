@@ -10,6 +10,8 @@ jobs:
   build-windows:
     name: Windows NSIS (x64)
     runs-on: windows-latest
+    permissions:
+      contents: write
     env:
       VCPKGRS_DYNAMIC: 1
       VCPKG_ROOT: C:\vcpkg
@@ -69,10 +71,69 @@ jobs:
           $heifDeps | Write-Host
           if ($heifDeps -match "x265") { throw "Unexpected x265 import in heif.dll" }
 
+      - name: Generate SHA-256 checksums
+        shell: pwsh
+        run: |
+          $dir = "src-tauri\target\release\bundle\nsis"
+          $exe = Get-ChildItem -Path $dir -Filter "*-setup.exe" | Select-Object -First 1
+          if (-not $exe) { throw "NSIS installer *-setup.exe not found in $dir" }
+          $hash = (Get-FileHash -Path $exe.FullName -Algorithm SHA256).Hash.ToLower()
+          $sumsPath = Join-Path (Resolve-Path $dir).Path "SHA256SUMS.txt"
+          [IO.File]::WriteAllText($sumsPath, "$hash  $($exe.Name)`n", [Text.Encoding]::ASCII)
+          Get-Content $sumsPath
+
       - name: Upload Windows installer artifact
         uses: actions/upload-artifact@v4
         with:
           name: heic-to-jpg-windows-nsis
-          path: src-tauri/target/release/bundle/nsis/*.exe
+          path: |
+            src-tauri/target/release/bundle/nsis/*-setup.exe
+            src-tauri/target/release/bundle/nsis/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $dir = "src-tauri\target\release\bundle\nsis"
+          $exe = Get-ChildItem -Path $dir -Filter "*-setup.exe" | Select-Object -First 1
+          if (-not $exe) { throw "NSIS installer *-setup.exe not found in $dir" }
+          $sizeMb = [math]::Round($exe.Length / 1MB, 1)
+          $notes = "$env:RUNNER_TEMP\release-notes.md"
+          @(
+            "Free, 100% offline Windows 10/11 (x64) HEIC to JPG converter built with Rust & Tauri v2."
+            ""
+            "### Download"
+            "- **Installer:** ``$($exe.Name)`` ($sizeMb MB, current-user install, no admin required)"
+            "- **Checksums:** ``SHA256SUMS.txt``"
+            ""
+            "### SmartScreen note"
+            "This open-source build is not yet code-signed. If Windows SmartScreen appears, verify the SHA-256 hash below and click **More info → Run anyway**."
+            ""
+            "``````powershell"
+            "Get-FileHash "".\$($exe.Name)"" -Algorithm SHA256"
+            "``````"
+            ""
+            "### Highlights"
+            "- 100% offline — zero uploads, zero telemetry, zero paywalls, zero Microsoft HEVC codec needed"
+            "- Drag and drop single photos or nested folders (skips ``.MOV``, ``.AAE``, ``.JPG``)"
+            "- Preserves EXIF ``Date Taken``, upright orientation, and iPhone Display P3 color profiles"
+            "- Never overwrites originals; atomic writes, parallel batching, Cancel & Retry"
+            "- Dynamically linked LGPL-3.0 ``libheif`` + ``libde265`` (no GPL ``x265``)"
+          ) | Set-Content -Path $notes -Encoding utf8
+          $viewOut = & gh release view "$env:TAG" 2>&1 | Out-String
+          $viewCode = $LASTEXITCODE
+          if ($viewCode -eq 0) {
+            gh release upload "$env:TAG" "$($exe.FullName)" "$dir\SHA256SUMS.txt" --clobber
+          } elseif ($viewOut -match 'release not found') {
+            gh release create "$env:TAG" "$($exe.FullName)" "$dir\SHA256SUMS.txt" --title "HEIC to JPG $env:TAG" --notes-file "$notes"
+          } else {
+            Write-Error $viewOut
+            exit $viewCode
+          }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
