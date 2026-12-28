@@ -7,6 +7,7 @@ All active dependencies use permissive open-source licenses except `libheif` and
 | Component                                                               | License                               | Role                                              |
 | ----------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------- |
 | Tauri v2 (`tauri`, `tauri-build`, `@tauri-apps/api`, `@tauri-apps/cli`) | MIT / Apache-2.0                      | Desktop runtime & installer bundler               |
+| Tauri v2 plugins (`dialog`, `opener`)                                   | MIT / Apache-2.0                      | Native file/folder pickers and Explorer reveal    |
 | React / React DOM                                                       | MIT                                   | UI library                                        |
 | Vite / Vitest                                                           | MIT                                   | Build tool & unit test runner                     |
 | Tailwind CSS v4                                                         | MIT                                   | Styling                                           |

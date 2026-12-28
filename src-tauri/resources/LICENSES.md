@@ -13,7 +13,7 @@ You may replace `heif.dll` and `libde265.dll` with ABI-compatible modified versi
 
 ## Permissive Libraries
 
-- **Tauri v2** (`tauri`, `@tauri-apps/api`) — MIT OR Apache-2.0
+- **Tauri v2** (`tauri`, `tauri-plugin-dialog`, `tauri-plugin-opener`, `@tauri-apps/*`) — MIT OR Apache-2.0
 - **React / React DOM** — MIT
 - **libheif-rs** — MIT
 - **jpeg-encoder** — (MIT OR Apache-2.0) AND IJG
