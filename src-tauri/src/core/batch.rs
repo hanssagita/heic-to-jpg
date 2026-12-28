@@ -182,3 +182,150 @@ where
         cancelled,
     })
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::core::decoder::DecodedImage;
+    use std::path::Path;
+    use std::sync::{Arc, Mutex};
+    use tempfile::tempdir;
+
+    struct StubDec {
+        calls: AtomicUsize,
+        cancel_first: Option<Arc<AtomicBool>>,
+    }
+    impl HeicDecoder for StubDec {
+        fn decode(&self, path: &Path) -> Result<DecodedImage, String> {
+            let n = self.calls.fetch_add(1, Ordering::Relaxed);
+            if path.file_name().and_then(|s| s.to_str()) == Some("bad.heic") {
+                return Err("corrupt".into());
+            }
+            if let Some(f) = &self.cancel_first {
+                if n == 0 {
+                    f.store(true, Ordering::Release);
+                }
+            }
+            Ok(DecodedImage {
+                width: 2,
+                height: 2,
+                rgb: vec![128; 12],
+                exif: None,
+                icc_profile: None,
+            })
+        }
+    }
+    fn item(id: &str, src: &str, rel: &str) -> BatchItemInput {
+        BatchItemInput {
+            id: id.into(),
+            source_path: src.into(),
+            relative_dir: rel.into(),
+        }
+    }
+
+    #[test]
+    fn caps_threads_handles_empty_and_invalid_quality() {
+        assert_eq!([0, 1, 2, 4, 8].map(capped_worker_threads), [1, 1, 1, 3, 7]);
+        let dir = tempdir().expect("tmp");
+        let dest = OutputDestination::CustomFolder(dir.path().to_path_buf());
+        let (dec, can) = (
+            StubDec {
+                calls: 0.into(),
+                cancel_first: None,
+            },
+            AtomicBool::new(false),
+        );
+        assert!(run_batch(&[], &dest, 0, &dec, &can, |_| {}).is_err());
+        let evs = Mutex::new(Vec::new());
+        let sum = run_batch(&[], &dest, 92, &dec, &can, |e| {
+            evs.lock().expect("lk").push(e)
+        })
+        .expect("ok");
+        assert_eq!(
+            sum,
+            BatchSummary {
+                succeeded: 0,
+                failed: 0,
+                cancelled: 0
+            }
+        );
+        assert_eq!(evs.lock().expect("lk").len(), 2);
+    }
+
+    #[test]
+    fn runs_parallel_isolates_failures_and_serializes_camel_case() {
+        let dir = tempdir().expect("tmp");
+        let dest = OutputDestination::CustomFolder(dir.path().to_path_buf());
+        let dec = StubDec {
+            calls: 0.into(),
+            cancel_first: None,
+        };
+        let items = [
+            item("1", "a/IMG.HEIC", ""),
+            item("2", "b/IMG.HEIC", ""),
+            item("3", "c/bad.heic", ""),
+            item("4", "d/x.heic", "../x"),
+        ];
+        let evs = Mutex::new(Vec::new());
+        let sum = run_batch(&items, &dest, 85, &dec, &AtomicBool::new(false), |e| {
+            evs.lock().expect("lk").push(e)
+        })
+        .expect("ok");
+        assert_eq!(
+            sum,
+            BatchSummary {
+                succeeded: 2,
+                failed: 2,
+                cancelled: 0
+            }
+        );
+        assert!(dir.path().join("IMG.jpg").exists() && dir.path().join("IMG (1).jpg").exists());
+        let evs = evs.lock().expect("lk");
+        assert_eq!(evs.first(), Some(&ConversionEvent::Started { total: 4 }));
+        assert_eq!(
+            evs.last(),
+            Some(&ConversionEvent::Finished {
+                succeeded: 2,
+                failed: 2,
+                cancelled: 0
+            })
+        );
+        let done = evs
+            .iter()
+            .find(|e| matches!(e, ConversionEvent::ItemCompleted { .. }))
+            .expect("done");
+        let json = serde_json::to_value(done).expect("json");
+        assert!(
+            json["type"] == "itemCompleted"
+                && json.get("outputPath").is_some()
+                && json.get("outputSizeBytes").is_some()
+                && json.get("output_path").is_none()
+                && json.get("output_size_bytes").is_none()
+        );
+    }
+
+    #[test]
+    fn honors_pre_cancel_and_mid_batch_cancel() {
+        let dir = tempdir().expect("tmp");
+        let dest = OutputDestination::CustomFolder(dir.path().to_path_buf());
+        let dec = StubDec {
+            calls: 0.into(),
+            cancel_first: None,
+        };
+        let items = [item("1", "a/1.heic", ""), item("2", "a/2.heic", "")];
+        assert_eq!(
+            run_batch(&items, &dest, 90, &dec, &AtomicBool::new(true), |_| {})
+                .expect("pre")
+                .cancelled,
+            2
+        );
+        assert_eq!(dec.calls.load(Ordering::Relaxed), 0);
+        let flag = Arc::new(AtomicBool::new(false));
+        let dec2 = StubDec {
+            calls: 0.into(),
+            cancel_first: Some(flag.clone()),
+        };
+        let sum2 = run_batch(&items, &dest, 90, &dec2, &flag, |_| {}).expect("mid");
+        assert!(sum2.failed == 0 && sum2.succeeded >= 1 && sum2.succeeded + sum2.cancelled == 2);
+    }
+}
