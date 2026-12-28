@@ -17,8 +17,9 @@ Reject the work if any of these is true:
 - The gate exits non-zero.
 - No test would fail if the new behaviour were removed.
 - A test or lint rule was weakened, skipped, or deleted.
-- The diff changes what the gate relies on (`scripts/verify.mjs`, `package.json` scripts, tool config, `.gitignore`, `.gitattributes`, `.claude/`) and the goal did not ask for it.
+- The diff changes what the gate relies on (`scripts/verify.mjs`, `package.json` scripts, tool config, `.gitignore`, `.gitattributes`, `scripts/vendor/`, `.claude/`) and the goal did not ask for it.
 - An architecture rule in `AGENTS.md` is broken.
+- A UI change departs from `design.md`, or adds a `Hallmark · waive`, `answered`, or `dismissed` comment the goal did not ask for.
 - The diff contains changes the goal does not need.
 
 Reply with `APPROVED` or `REJECTED` on the first line, then the gate exit code, then each problem as `file:line`, what is wrong, and the evidence. Report only problems you confirmed in the code.

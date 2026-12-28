@@ -18,12 +18,24 @@ const BUDGET_EXEMPT = [/(^|\/)(package-lock\.json|Cargo\.lock)$/, /\.md$/];
 // Tools are called directly, so editing a package.json script cannot switch a check off.
 const BUILD = ['vite build', 'vite build'];
 
+// The Hallmark linter, vendored so CI and every machine run the same design check.
+export const DESIGN_LINT = [
+  'scripts/vendor/hallmark/sloplint.mjs',
+  'src',
+  'index.html',
+  '--scope',
+  'app',
+  '--genre',
+  'modern-minimal',
+];
+
 // Lanes run concurrently. clippy and test share the target dir lock, so they stay in one lane.
-const LANES = {
+export const LANES = {
   frontend: [
     ['typecheck', 'tsc --noEmit'],
     ['lint', 'eslint . --max-warnings 0'],
     ['format', 'prettier --check .'],
+    ['design', `node ${DESIGN_LINT.join(' ')}`],
     // --allowOnly=false fails on `.only`, as CI does.
     ['vitest', 'vitest run --allowOnly=false --exclude=".claude/**"'],
   ],

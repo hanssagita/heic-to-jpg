@@ -64,6 +64,8 @@ Give the loop a goal that a test can prove. Keep design choices and visual polis
 | `.agents/skills/loop-engineering` | The `/loop-engineering` skill                        |
 | `.claude/`                        | Claude Code permissions, format hook, and checker    |
 
+UI work follows `design.md` (Hallmark theme "Dose"). `npm run verify` and `npm run check` fail on common generated-UI defaults; `npm run design` runs that check alone.
+
 The gate fails on a diff over 200 lines. Commit verified work, then start the next loop. For large changes you made by hand, use `npm run verify -- --no-budget`.
 
 ## Building the Windows Installer (NSIS `.exe`)

@@ -35,6 +35,7 @@ describe('App', () => {
     expect(status).toHaveTextContent('heic-to-jpg');
     expect(status).toHaveTextContent('v0.1.0');
     expect(status).toHaveTextContent('(windows)');
+    expect(status).toHaveClass('text-success'); // design.md: state colours
   });
 
   it('displays an error alert and re-enables the button when IPC fails', async () => {
@@ -52,6 +53,8 @@ describe('App', () => {
 
     const alert = await screen.findByRole('alert');
     expect(alert).toHaveTextContent('IPC unavailable');
+    // Long file paths in an error must wrap; jsdom cannot measure layout, so check the utility.
+    expect(alert).toHaveClass('wrap-break-word');
     expect(screen.getByRole('button', { name: 'Check Backend Connection' })).toBeEnabled();
   });
 });
