@@ -4,3 +4,5 @@
 //! (such as the planned `HeicDecoder` trait, `libheif-rs` dynamic wrapper,
 //! JPEG encoding, EXIF preservation, and capped `rayon` batch execution)
 //! can be unit-tested quickly with `cargo test`.
+
+pub mod scanner;
