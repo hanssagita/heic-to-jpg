@@ -104,19 +104,20 @@ jobs:
           $exe = Get-ChildItem -Path $dir -Filter "*-setup.exe" | Select-Object -First 1
           if (-not $exe) { throw "NSIS installer *-setup.exe not found in $dir" }
           $sizeMb = [math]::Round($exe.Length / 1MB, 1)
+          $assetName = $exe.Name -replace ' ', '.'
           $notes = "$env:RUNNER_TEMP\release-notes.md"
           @(
             "Free, 100% offline Windows 10/11 (x64) HEIC to JPG converter built with Rust & Tauri v2."
             ""
             "### Download"
-            "- **Installer:** ``$($exe.Name)`` ($sizeMb MB, current-user install, no admin required)"
+            "- **Installer:** ``$assetName`` ($sizeMb MB, current-user install, no admin required)"
             "- **Checksums:** ``SHA256SUMS.txt``"
             ""
             "### SmartScreen note"
             "This open-source build is not yet code-signed. If Windows SmartScreen appears, verify the SHA-256 hash below and click **More info → Run anyway**."
             ""
             "``````powershell"
-            "Get-FileHash "".\$($exe.Name)"" -Algorithm SHA256"
+            "Get-FileHash "".\$assetName"" -Algorithm SHA256"
             "``````"
             ""
             "### Highlights"

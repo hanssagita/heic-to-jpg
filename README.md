@@ -81,7 +81,7 @@ Turn your Wi-Fi off and it works identically. Even the built-in `About` dialog c
 
 ## Install in 30 Seconds (Windows 10/11, 64-bit)
 
-1. Click **[Download Latest Release](https://github.com/hanssagita/heic-to-jpg/releases/latest)** and download `HEIC to JPG_0.1.0_x64-setup.exe` (**no GitHub account required**).
+1. Click **[Download Latest Release](https://github.com/hanssagita/heic-to-jpg/releases/latest)** and download `HEIC.to.JPG_0.1.0_x64-setup.exe` (**no GitHub account required**).
 2. Run the installer. It installs in current-user mode with **no administrator prompt**.
 3. If Windows SmartScreen appears, click **More info → Run anyway** (why? see below).
 
@@ -90,7 +90,7 @@ Turn your Wi-Fi off and it works identically. Even the built-in `About` dialog c
 Every GitHub Release includes `SHA256SUMS.txt` generated directly by GitHub Actions. Check your file in PowerShell:
 
 ```powershell
-Get-FileHash ".\HEIC to JPG_0.1.0_x64-setup.exe" -Algorithm SHA256
+Get-FileHash ".\HEIC.to.JPG_0.1.0_x64-setup.exe" -Algorithm SHA256
 ```
 
 Match the hash against `SHA256SUMS.txt` on the same Release page.

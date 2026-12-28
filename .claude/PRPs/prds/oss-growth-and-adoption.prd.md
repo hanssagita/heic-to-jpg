@@ -182,7 +182,7 @@ Visitor lands on github.com/hanssagita/heic-to-jpg (via search, social card, or 
 | 2 | Open-Source Governance & Trust Files | Add MIT `LICENSE`, privacy-proof `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, and `.github/` Issue & PR templates | complete | with 1, 3 | - | `.claude/PRPs/plans/completed/oss-governance-and-trust-files.plan.md` |
 | 3 | Automated GitHub Releases & SHA-256 CI | Upgrade `.github/workflows/build-windows.yml` (human-approved) to publish public GitHub Releases on `v*` tags with `.exe`, `SHA256SUMS.txt`, and SmartScreen release notes | complete | with 1, 2 | - | `.claude/PRPs/plans/completed/automated-github-releases-and-sha256-ci.plan.md` |
 | 4 | High-Converting README & Discovery Overhaul | Rewrite `README.md` with bold honest-viral hero, badges, instant Download CTA, screenshot showcase, competitor comparison table, SmartScreen guide, FAQ, and collapsible dev docs | complete | - | 1, 2, 3 | `.claude/PRPs/plans/completed/high-converting-readme-and-discovery-overhaul.plan.md` |
-| 5 | Public `v0.1.0` Release & GitHub Metadata Launch | Tag & push `v0.1.0` (human-approved), verify live unauthenticated GitHub Release download + checksums, apply GitHub About description, SEO topics, and Social Preview upload | in-progress | - | 3, 4 | `.claude/PRPs/plans/public-v0-1-0-release-and-metadata-launch.plan.md` |
+| 5 | Public `v0.1.0` Release & GitHub Metadata Launch | Tag & push `v0.1.0` (human-approved), verify live unauthenticated GitHub Release download + checksums, apply GitHub About description, SEO topics, and Social Preview upload | complete | - | 3, 4 | `.claude/PRPs/plans/completed/public-v0-1-0-release-and-metadata-launch.plan.md` |
 
 ### Phase Details
 
@@ -275,4 +275,4 @@ Visitor lands on github.com/hanssagita/heic-to-jpg (via search, social card, or 
 ---
 
 *Generated: 2026-12-28*
-*Status: READY FOR PLANNING*
+*Status: COMPLETE (manual GitHub Web UI metadata checklist delivered)*

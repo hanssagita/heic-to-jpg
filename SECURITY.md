@@ -16,7 +16,7 @@ You do not have to take our word for it — verify it yourself in under a minute
 Each public GitHub Release includes a `SHA256SUMS.txt` file generated directly by GitHub Actions. Verify your downloaded installer in PowerShell before running it:
 
 ```powershell
-Get-FileHash ".\HEIC to JPG_0.1.0_x64-setup.exe" -Algorithm SHA256
+Get-FileHash ".\HEIC.to.JPG_0.1.0_x64-setup.exe" -Algorithm SHA256
 ```
 
 Compare the output hash against the matching line in `SHA256SUMS.txt` from the same Release page.
