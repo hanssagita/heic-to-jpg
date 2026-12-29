@@ -8,6 +8,7 @@ src-tauri/target/
 src-tauri/gen/schemas/
 src-tauri/resources/*.dll
 src-tauri/macos-deps/
+.local/
 
 # OS & editor artifacts
 .DS_Store
