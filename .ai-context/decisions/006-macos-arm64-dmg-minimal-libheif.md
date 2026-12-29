@@ -10,7 +10,7 @@ Homebrew's default `libheif` dynamically links GPL `libx265`, `libaom`, and `lib
 
 ## Decision
 
-Compile pinned, SHA-256-verified `libde265` (`v1.1.3`) and `libheif` (`v1.23.7`) tarballs via `scripts/build-macos-libheif.sh` for `arm64` / macOS `12.0+` / `@rpath` with all codecs except `libde265` disabled. Isolate macOS bundling in `src-tauri/tauri.macos.conf.json` (`targets: ["dmg"]`, `signingIdentity: "-"`, `frameworks` copying `libheif.1.dylib` and `libde265.0.dylib` into `Contents/Frameworks/`). Enforce `otool -L`, `LC_RPATH`, `lipo`, `LICENSES.md`, and `codesign --verify --deep --strict` via `scripts/verify-macos-bundle.sh`.
+Compile pinned, SHA-256-verified `libde265` (`v1.1.3`) and `libheif` (`v1.23.7`) tarballs via `scripts/build-macos-libheif.sh` for `arm64` / macOS `12.0+` / `@rpath` with all codecs except `libde265` disabled. Isolate macOS bundling in `src-tauri/tauri.macos.conf.json` (`targets: ["dmg"]`, `signingIdentity: "-"`, `hardenedRuntime: false`, `frameworks` copying `libheif.1.dylib` and `libde265.0.dylib` into `Contents/Frameworks/`). Enforce `otool -L`, `LC_RPATH`, `lipo`, `LICENSES.md`, `codesign --verify --deep --strict`, and absence of hardened runtime on ad-hoc builds via `scripts/verify-macos-bundle.sh`.
 
 ## Alternatives rejected
 

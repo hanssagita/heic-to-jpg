@@ -21,6 +21,7 @@
 - macOS SIP strips `DYLD_LIBRARY_PATH` across `/bin/sh` wrappers (including `npm run verify`). To run `cargo test` against minimal `macos-deps`, pass `RUSTFLAGS="-C link-arg=-Wl,-rpath,$PWD/src-tauri/macos-deps/lib"` directly to `cargo test`.
 - `tauri build --bundles dmg` removes the intermediate `.app` folder after packing `.dmg`, so verify the `.dmg` directly.
 - Ad-hoc signed `.dmg` downloads from GitHub receive `com.apple.quarantine` and require **Privacy & Security → Open Anyway** or `xattr -cr`.
+- Keep `"hardenedRuntime": false` in `tauri.macos.conf.json` for ad-hoc builds; otherwise macOS rejects loading ad-hoc `@rpath/libheif.1.dylib` at launch with `different Team IDs`.
 
 ## Related decisions
 

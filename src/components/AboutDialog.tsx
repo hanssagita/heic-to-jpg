@@ -63,7 +63,7 @@ export function AboutDialog({ open, onClose }: AboutDialogProps) {
             <h2 id="about-title" className="text-xl text-ink">
               About HEIC to JPG
             </h2>
-            <p className="num mt-1 text-sm text-muted">Version 0.1.0</p>
+            <p className="num mt-1 text-sm text-muted">Version 0.2.0</p>
           </div>
           <button
             ref={xRef}

@@ -18,13 +18,13 @@ Each public GitHub Release includes a single `SHA256SUMS.txt` generated directly
 **Windows (PowerShell):**
 
 ```powershell
-Get-FileHash ".\HEIC.to.JPG_0.1.0_x64-setup.exe" -Algorithm SHA256
+Get-FileHash ".\HEIC.to.JPG_0.2.0_x64-setup.exe" -Algorithm SHA256
 ```
 
 **macOS Apple Silicon (Terminal):**
 
 ```bash
-shasum -a 256 "HEIC.to.JPG_<version>_aarch64.dmg"
+shasum -a 256 "HEIC.to.JPG_0.2.0_aarch64.dmg"
 ```
 
 Compare the output hash against the matching line in `SHA256SUMS.txt` from the same Release page.
@@ -52,4 +52,5 @@ Please **do not** open a public issue for security vulnerabilities (such as memo
 
 | Version | Supported |
 | ------- | --------- |
-| `0.1.x` | Yes       |
+| `0.2.x` | Yes       |
+| `0.1.x` | Previous  |

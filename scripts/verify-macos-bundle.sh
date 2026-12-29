@@ -64,4 +64,5 @@ done
 codesign --verify --deep --strict --verbose=2 "$APP"
 sig="$(codesign -dv "$APP" 2>&1)"
 grep "Signature=adhoc" <<< "$sig" >/dev/null || { echo "FAIL: expected ad-hoc signature" >&2; exit 1; }
+grep -E "flags=.*runtime" <<< "$sig" >/dev/null && { echo "FAIL: ad-hoc build must not enable hardened runtime (blocks @rpath dylibs)" >&2; exit 1; }
 echo "PASS: verified ARM64 LGPL-only ad-hoc signed bundle: $INPUT"

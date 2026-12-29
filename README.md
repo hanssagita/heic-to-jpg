@@ -87,21 +87,21 @@ Turn your Wi-Fi off and it works identically. Even the built-in `About` dialog c
 
 ### Windows 10/11 (64-bit)
 
-1. Click **[Download Latest Release](https://github.com/hanssagita/heic-to-jpg/releases/latest)** and download `HEIC.to.JPG_0.1.0_x64-setup.exe` (**no GitHub account required**).
+1. Click **[Download Latest Release](https://github.com/hanssagita/heic-to-jpg/releases/latest)** and download `HEIC.to.JPG_0.2.0_x64-setup.exe` (**no GitHub account required**).
 2. Run the installer. It installs in current-user mode with **no administrator prompt**.
 3. If Windows SmartScreen appears, click **More info → Run anyway** (why? see below).
 
 Verify integrity in PowerShell (optional):
 
 ```powershell
-Get-FileHash ".\HEIC.to.JPG_0.1.0_x64-setup.exe" -Algorithm SHA256
+Get-FileHash ".\HEIC.to.JPG_0.2.0_x64-setup.exe" -Algorithm SHA256
 ```
 
 > **Important:** Keep `heif.dll`, `libde265.dll`, and `LICENSES.md` in the same folder as `heic-to-jpg.exe` (the installer places them there automatically for LGPL-3.0 compliance).
 
 ### macOS Apple Silicon (M1–M6, macOS 12+)
 
-1. Click **[Download Latest Release](https://github.com/hanssagita/heic-to-jpg/releases/latest)** and download `HEIC.to.JPG_<version>_aarch64.dmg` (**Apple Silicon only — Intel Macs are not supported**).
+1. Click **[Download Latest Release](https://github.com/hanssagita/heic-to-jpg/releases/latest)** and download `HEIC.to.JPG_0.2.0_aarch64.dmg` (**Apple Silicon only — Intel Macs are not supported**).
 2. Open the `.dmg` and drag **HEIC to JPG** into **Applications**.
 3. First launch (ad-hoc signed open-source app): if macOS Gatekeeper blocks opening, open **System Settings → Privacy & Security → Open Anyway**, **or** clear the download quarantine flag in Terminal:
 
@@ -112,7 +112,7 @@ xattr -cr "/Applications/HEIC to JPG.app"
 Verify integrity in Terminal (optional):
 
 ```bash
-shasum -a 256 "HEIC.to.JPG_<version>_aarch64.dmg"
+shasum -a 256 "HEIC.to.JPG_0.2.0_aarch64.dmg"
 ```
 
 Match either output hash against `SHA256SUMS.txt` on the same Release page.
@@ -186,7 +186,7 @@ PKG_CONFIG_LIBDIR="$PWD/src-tauri/macos-deps/lib/pkgconfig" PKG_CONFIG_PATH="" \
   npm run tauri build -- --target aarch64-apple-darwin --bundles dmg
 
 # 3. Verify LC_RPATH, otool -L, LICENSES.md, and codesign
-bash scripts/verify-macos-bundle.sh "src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/HEIC to JPG_0.1.0_aarch64.dmg"
+bash scripts/verify-macos-bundle.sh "src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/HEIC to JPG_0.2.0_aarch64.dmg"
 ```
 
 ### Build Windows NSIS Installer Locally

@@ -165,7 +165,7 @@ The minimum release that validates macOS Apple Silicon support:
 | 2 | Minimal LGPL `libheif` Build & macOS ARM64 `.dmg` Bundling | Add pinned zero-`x265` CMake build script, `build.rs` `@rpath`, `tauri.macos.conf.json`, and `otool`/`codesign` bundle verifier; build & verify `.dmg` locally | complete | with 1 | - | `.claude/PRPs/reports/minimal-lgpl-libheif-and-macos-dmg-report.md` |
 | 3 | macOS CI & Unified Multi-OS GitHub Release Workflow | Add `backend-macos` to `ci.yml` and upgrade release workflow to parallel Windows + macOS ARM64 builds + single `publish-release` with combined `SHA256SUMS.txt` | complete | - | 1, 2 | `.claude/PRPs/reports/macos-ci-and-unified-release-workflow-report.md` |
 | 4 | README, Security & Developer Docs Update | Add macOS Apple Silicon Download CTA, Gatekeeper + `shasum -a 256` guide, updated FAQ, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, and `.ai-context/` | complete | - | 3 | `.claude/PRPs/reports/readme-security-and-developer-docs-update-report.md` |
-| 5 | `v0.2.0` Bump, Apple Silicon Smoke Test & Public Release | Bump version to `0.2.0`, smoke-test `.dmg` end-to-end on Apple Silicon Mac, push `main` + `v0.2.0` tag, and verify live dual-OS GitHub Release | pending | - | 4 | - |
+| 5 | `v0.2.0` Bump, Apple Silicon Smoke Test & Public Release | Bump version to `0.2.0`, smoke-test `.dmg` end-to-end on Apple Silicon Mac, push `main` + `v0.2.0` tag, and verify live dual-OS GitHub Release | complete | - | 4 | `.claude/PRPs/reports/v0-2-0-bump-and-apple-silicon-verification-report.md` |
 
 ### Phase Details
 
