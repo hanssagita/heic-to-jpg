@@ -79,3 +79,33 @@ jobs:
 
       - name: Run Rust unit tests
         run: cargo test --manifest-path src-tauri/Cargo.toml
+
+  backend-macos:
+    name: Backend Checks (macOS ARM64)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+      - name: Cache minimal LGPL libheif (arm64)
+        id: macos-deps
+        uses: actions/cache@v4
+        with:
+          path: src-tauri/macos-deps
+          key: macos-libheif-arm64-${{ hashFiles('scripts/build-macos-libheif.sh') }}
+      - if: steps.macos-deps.outputs.cache-hit != 'true'
+        name: Build minimal libheif and libde265
+        run: (command -v cmake >/dev/null || brew install cmake) && (command -v pkg-config >/dev/null || brew install pkg-config) && bash scripts/build-macos-libheif.sh
+      - run: npm ci && npm run build
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+      - name: Check Rust fmt, Clippy, and unit tests
+        run: |
+          export PKG_CONFIG_LIBDIR="$PWD/src-tauri/macos-deps/lib/pkgconfig" PKG_CONFIG_PATH="" RUSTFLAGS="-C link-arg=-Wl,-rpath,$PWD/src-tauri/macos-deps/lib"
+          cargo fmt --manifest-path src-tauri/Cargo.toml --check && cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings && cargo test --manifest-path src-tauri/Cargo.toml

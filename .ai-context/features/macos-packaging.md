@@ -7,6 +7,7 @@
 - Overlay config: `src-tauri/tauri.macos.conf.json` (`targets: ["dmg"]`, `minimumSystemVersion: "12.0"`, `signingIdentity: "-"`, `frameworks`)
 - Minimal LGPL build: `scripts/build-macos-libheif.sh` → stages into gitignored `src-tauri/macos-deps/`
 - Verifier: `scripts/verify-macos-bundle.sh` (accepts `.dmg` or `.app`)
+- Workflows: `.github/workflows/ci.yml` (`backend-macos`), `.github/workflows/build-windows.yml` (`build-macos-arm64` → `publish-release`)
 
 ## Key flows
 
