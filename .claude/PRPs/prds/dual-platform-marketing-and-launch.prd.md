@@ -149,9 +149,9 @@ When **I see `heic-to-jpg` shared on Hacker News, Reddit, Product Hunt, or X**, 
 | # | Phase | Description | Status | Parallel | Depends | PRP Plan |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Push `main` & Publish Live `v0.2.0` Dual-OS Release | Push merged `main`, tag `v0.2.0` (with owner approval), verify green Windows + macOS CI and live dual-OS GitHub Release assets + `SHA256SUMS.txt` | complete | - | - | `.claude/PRPs/reports/publish-live-v0-2-0-dual-os-release-report.md` |
-| 2 | Real macOS Screenshots & Dual-OS Social Preview (`1280×640`) | Capture & sanitize real Apple Silicon macOS screenshots and regenerate `docs/social-preview.png` promoting both Windows & macOS | in-progress | with 4 | 1 | `.claude/PRPs/plans/macos-screenshots-and-dual-os-social-preview.plan.md` |
-| 3 | Engaging Dual-Platform `README.md` Overhaul | Upgrade `README.md` with Windows + macOS visual showcase, expanded comparison table (adding macOS Preview/Quick Actions), exact live `v0.2.0` sizes, and sharper conversion copy | in-progress | - | 1, 2 | `.claude/PRPs/plans/dual-platform-readme-overhaul.plan.md` |
-| 4 | Multi-Channel Marketing & Launch Campaign Kit | Create `docs/marketing/` playbooks & ready-to-post copy for Show HN, Product Hunt (Sunday), Reddit (4 subs), X, LinkedIn, 20s video demo, directories, and 30-day schedule | in-progress | with 2 | 1 | `.claude/PRPs/plans/multi-channel-marketing-and-launch-kit.plan.md` |
+| 2 | Real macOS Screenshots & Dual-OS Social Preview (`1280×640`) | Capture & sanitize real Apple Silicon macOS screenshots and regenerate `docs/social-preview.png` promoting both Windows & macOS | complete | with 4 | 1 | `.claude/PRPs/reports/macos-screenshots-and-dual-os-social-preview-report.md` |
+| 3 | Engaging Dual-Platform `README.md` Overhaul | Upgrade `README.md` with Windows + macOS visual showcase, expanded comparison table (adding macOS Preview/Quick Actions), exact live `v0.2.0` sizes, and sharper conversion copy | complete | - | 1, 2 | `.claude/PRPs/reports/dual-platform-readme-overhaul-report.md` |
+| 4 | Multi-Channel Marketing & Launch Campaign Kit | Create `docs/marketing/` playbooks & ready-to-post copy for Show HN, Product Hunt (Sunday), Reddit (4 subs), X, LinkedIn, 20s video demo, directories, and 30-day schedule | complete | with 2 | 1 | `.claude/PRPs/reports/multi-channel-marketing-and-launch-kit-report.md` |
 
 ### Phase Details
 
