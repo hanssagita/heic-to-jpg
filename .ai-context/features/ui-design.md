@@ -1,6 +1,6 @@
 # Feature: UI design system
 
-<!-- Last updated: 2026-12-28 -->
+<!-- Last updated: 2026-12-29 -->
 
 ## Where it lives
 
@@ -25,6 +25,7 @@
 - `base.css` clips horizontal overflow, so a page-width check passes even when text runs out of a panel. Compare the element's `scrollWidth` with its `clientWidth`.
 - Text that can hold a file path needs `wrap-break-word`.
 - Screenshots in a plain browser show the health check failing, because Tauri is absent.
+- Copy in `DropZone.tsx` and `AboutDialog.tsx` is OS-neutral (`"your computer"`, both `.dll` and `.dylib` LGPL-3.0 notices).
 
 ## Related decisions
 

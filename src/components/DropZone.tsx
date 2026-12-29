@@ -64,7 +64,7 @@ export function DropZone({
         Drop iPhone or iPad photos here
       </h2>
       <p className="mt-2 max-w-prose text-ink-2">
-        HEIC and HEIF files. Everything stays on this PC.
+        HEIC and HEIF files. Everything stays on your computer.
       </p>
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
         <button type="button" onClick={onAddPhotos} disabled={busy} className={PRIMARY_BTN}>
