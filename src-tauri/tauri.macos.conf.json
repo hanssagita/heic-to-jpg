@@ -1,0 +1,11 @@
+{
+  "bundle": {
+    "targets": ["dmg"],
+    "macOS": {
+      "minimumSystemVersion": "12.0",
+      "signingIdentity": "-",
+      "hardenedRuntime": false,
+      "frameworks": ["macos-deps/lib/libheif.1.dylib", "macos-deps/lib/libde265.0.dylib"]
+    }
+  }
+}

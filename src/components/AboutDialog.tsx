@@ -63,7 +63,7 @@ export function AboutDialog({ open, onClose }: AboutDialogProps) {
             <h2 id="about-title" className="text-xl text-ink">
               About HEIC to JPG
             </h2>
-            <p className="num mt-1 text-sm text-muted">Version 0.1.0</p>
+            <p className="num mt-1 text-sm text-muted">Version 0.2.0</p>
           </div>
           <button
             ref={xRef}
@@ -77,16 +77,16 @@ export function AboutDialog({ open, onClose }: AboutDialogProps) {
         </div>
 
         <p className="mt-4 text-sm text-ink-2">
-          Converts iPhone and iPad photos to JPG directly on this PC. Nothing is uploaded.
+          Converts iPhone and iPad photos to JPG directly on your computer. Nothing is uploaded.
         </p>
 
         <div className="mt-5 border-t border-rule pt-4">
           <h3 className="text-sm font-medium text-ink">Open source licenses</h3>
           <p className="mt-2 text-sm text-ink-2">
-            libheif (heif.dll) and libde265 (libde265.dll) are dynamically linked as separate
-            replaceable libraries under LGPL 3.0 or later. Unmodified source code is available from
-            the upstream projects or on written request for three years after distribution, as
-            listed in LICENSES.md included with this app.
+            libheif (heif.dll / libheif.dylib) and libde265 (libde265.dll / libde265.dylib) are
+            dynamically linked as separate replaceable libraries under LGPL 3.0 or later. Unmodified
+            source code is available from the upstream projects or on written request for three
+            years after distribution, as listed in LICENSES.md included with this app.
           </p>
           <p className="mt-2 text-sm text-muted">
             Also built with Tauri, React, jpeg encoder, img parts, rayon, walkdir, lucide, Schibsted

@@ -7,6 +7,7 @@ coverage/
 src-tauri/target/
 src-tauri/gen/schemas/
 src-tauri/resources/*.dll
+src-tauri/macos-deps/
 
 # OS & editor artifacts
 .DS_Store

@@ -2,23 +2,27 @@
 
 # HEIC to JPG
 
-### **Stop paying to open iPhone photos on Windows.**
+### **Stop paying to open or batch-convert iPhone photos on Windows & macOS.**
 
-A tiny **4.6 MB**, **100% free**, **100% offline** HEIC-to-JPG converter built with **Rust & Tauri v2**.<br />
+A tiny **4.6 MB** (Windows) / **4.1 MB** (macOS ARM64), **100% free**, **100% offline** HEIC-to-JPG converter built with **Rust & Tauri v2**.<br />
 No paywalls. No "Go Pro" traps. No cloud uploads. Just drag, drop, done.
 
 <p>
   <a href="https://github.com/hanssagita/heic-to-jpg/releases/latest">
     <img src="https://img.shields.io/badge/Download%20for%20Windows-4.6%20MB%20%C2%B7%20Free%20Forever-1f8a5b?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows — 4.6 MB Free Forever" />
   </a>
+  &nbsp;
+  <a href="https://github.com/hanssagita/heic-to-jpg/releases/latest">
+    <img src="https://img.shields.io/badge/Download%20for%20macOS%20ARM64-4.1%20MB%20%C2%B7%20Apple%20Silicon-0f172a?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS Apple Silicon — 4.1 MB Free Forever" />
+  </a>
 </p>
 
 <p>
   <a href="https://github.com/hanssagita/heic-to-jpg/releases/latest"><img src="https://img.shields.io/github/v/release/hanssagita/heic-to-jpg?label=release&color=1f8a5b" alt="Latest release" /></a>
   <a href="https://github.com/hanssagita/heic-to-jpg/releases"><img src="https://img.shields.io/github/downloads/hanssagita/heic-to-jpg/total?color=1f8a5b" alt="Total downloads" /></a>
-  <img src="https://img.shields.io/badge/installer-4.6%20MB-1f8a5b" alt="Installer size 4.6 MB" />
   <img src="https://img.shields.io/badge/privacy-100%25%20offline-0f172a" alt="100% offline" />
-  <img src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078d4" alt="Windows 10/11 x64" />
+  <img src="https://img.shields.io/badge/Windows-10%2F11%20x64%20(4.6%20MB)-0078d4" alt="Windows 10/11 x64" />
+  <img src="https://img.shields.io/badge/macOS-Apple%20Silicon%20M1%E2%80%93M6%20(4.1%20MB)-0f172a" alt="macOS Apple Silicon M1–M6" />
   <a href="LICENSE"><img src="https://img.shields.io/github/license/hanssagita/heic-to-jpg?color=1f8a5b" alt="MIT License" /></a>
   <a href="https://github.com/hanssagita/heic-to-jpg/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/hanssagita/heic-to-jpg/ci.yml?branch=main&label=CI" alt="CI status" /></a>
 </p>
@@ -39,7 +43,7 @@ Tired of hitting a paywall just to view photos from your own iPhone? Or nervousl
 | -------------------- | :------------------------: | :---------------------: | :------------------: | :------------------: |
 | **Price**            |      **Free forever**      |    `$9 – $30` / Pro     |  Free (ads / caps)   | `$0.99` (per store)  |
 | **100% Offline**     | **Yes (0 network perms)**  |         Varies          |  **No (uploads!)**   |         Yes          |
-| **Installer Size**   |         **4.6 MB**         |      50 – 200+ MB       |         N/A          |   Store dependency   |
+| **Installer Size**   |    **4.6 MB / 4.1 MB**     |      50 – 200+ MB       |         N/A          |   Store dependency   |
 | **Batch Folders**    |     **Unlimited free**     |   Often locked to Pro   |     Strict caps      |    Manual Save As    |
 | **No "Go Pro" Nags** |          **Yes**           |           No            |          No          |         Yes          |
 | **Open Source**      |    **Yes (MIT + LGPL)**    |           No            |          No          |          No          |
@@ -61,9 +65,9 @@ Drop individual `.heic` / `.heif` photos or an entire nested iPhone backup folde
 - **Safe, non-destructive saves:** Never overwrites originals (auto-renames `photo (1).jpg`, `photo (2).jpg`) and writes atomically via temp file + rename.
 - **Full control:** Adjustable JPG quality slider (`60%–100%`, default `92%`, remembered locally), live progress, mid-batch `Cancel`, `Retry failed` / `Retry cancelled`, `Remove`, `Clear`, and one-click `Show in folder`.
 
-### Ridiculously tiny — 4.6 MB installer, zero bloat
+### Ridiculously tiny — 4.6 MB on Windows, 4.1 MB on macOS, zero bloat
 
-Built with native **Rust + Tauri v2** (using Windows WebView2 instead of shipping a second Chrome browser like Electron). The entire Windows installer is **4,703 KB (~4.6 MB)** — roughly 11–43× smaller than typical desktop converters.
+Built with native **Rust + Tauri v2** (using the OS WebView instead of shipping a second Chrome browser like Electron). The Windows installer is **4,703 KB (~4.6 MB)** and the macOS Apple Silicon `.dmg` is **~4.1 MB** — roughly 11–43× smaller than typical desktop converters.
 
 <p align="center">
   <img src="docs/screenshots/installer-size-4-6mb.jpg" alt="Windows installer file HEIC to JPG_0.1.0_x64-setup.exe showing 4,703 KB size" width="760" />
@@ -79,23 +83,39 @@ Turn your Wi-Fi off and it works identically. Even the built-in `About` dialog c
 
 ---
 
-## Install in 30 Seconds (Windows 10/11, 64-bit)
+## Install in 30 Seconds
 
-1. Click **[Download Latest Release](https://github.com/hanssagita/heic-to-jpg/releases/latest)** and download `HEIC.to.JPG_0.1.0_x64-setup.exe` (**no GitHub account required**).
+### Windows 10/11 (64-bit)
+
+1. Click **[Download Latest Release](https://github.com/hanssagita/heic-to-jpg/releases/latest)** and download `HEIC.to.JPG_0.2.0_x64-setup.exe` (**no GitHub account required**).
 2. Run the installer. It installs in current-user mode with **no administrator prompt**.
 3. If Windows SmartScreen appears, click **More info → Run anyway** (why? see below).
 
-### Verify download integrity (optional)
-
-Every GitHub Release includes `SHA256SUMS.txt` generated directly by GitHub Actions. Check your file in PowerShell:
+Verify integrity in PowerShell (optional):
 
 ```powershell
-Get-FileHash ".\HEIC.to.JPG_0.1.0_x64-setup.exe" -Algorithm SHA256
+Get-FileHash ".\HEIC.to.JPG_0.2.0_x64-setup.exe" -Algorithm SHA256
 ```
 
-Match the hash against `SHA256SUMS.txt` on the same Release page.
-
 > **Important:** Keep `heif.dll`, `libde265.dll`, and `LICENSES.md` in the same folder as `heic-to-jpg.exe` (the installer places them there automatically for LGPL-3.0 compliance).
+
+### macOS Apple Silicon (M1–M6, macOS 12+)
+
+1. Click **[Download Latest Release](https://github.com/hanssagita/heic-to-jpg/releases/latest)** and download `HEIC.to.JPG_0.2.0_aarch64.dmg` (**Apple Silicon only — Intel Macs are not supported**).
+2. Open the `.dmg` and drag **HEIC to JPG** into **Applications**.
+3. First launch (ad-hoc signed open-source app): if macOS Gatekeeper blocks opening, open **System Settings → Privacy & Security → Open Anyway**, **or** clear the download quarantine flag in Terminal:
+
+```bash
+xattr -cr "/Applications/HEIC to JPG.app"
+```
+
+Verify integrity in Terminal (optional):
+
+```bash
+shasum -a 256 "HEIC.to.JPG_0.2.0_aarch64.dmg"
+```
+
+Match either output hash against `SHA256SUMS.txt` on the same Release page.
 
 ---
 
@@ -107,8 +127,8 @@ Opening photos from your own phone shouldn't cost a subscription. This is an ope
 **Do I need to buy Microsoft's `$0.99` HEVC Video Extension?**
 No. It bundles dynamically linked open-source `libheif` and `libde265` decoders, so it works out of the box on clean Windows 10/11 PCs.
 
-**Why does Windows SmartScreen show a warning?**
-EV code-signing certificates cost hundreds of dollars per year. Until signing is added, Windows shows a standard warning for unsigned open-source installers from new publishers. You can inspect every line of code, verify `SHA256SUMS.txt`, or build it yourself via GitHub Actions.
+**Why do Windows SmartScreen or macOS Gatekeeper show a warning?**
+Paid Windows EV certificates (`$200–$500/yr`) and Apple Developer ID certificates (`$99/yr`) aren't used yet on this free open-source project. Both OSes warn on unsigned/ad-hoc-signed apps downloaded from GitHub. You can inspect every line of code, verify `SHA256SUMS.txt`, or build it yourself via GitHub Actions.
 
 **Does it ever upload my photos?**
 Never. There are no HTTP clients, analytics SDKs, update checkers, or network permissions anywhere in the app. See [`SECURITY.md`](SECURITY.md).
@@ -116,15 +136,15 @@ Never. There are no HTTP clients, analytics SDKs, update checkers, or network pe
 **Will it overwrite or delete my original HEIC photos?**
 No. Originals are never modified or deleted. Name conflicts automatically become `photo (1).jpg`, `photo (2).jpg`.
 
-**What about macOS or Linux?**
-macOS already opens and converts HEIC natively in Preview and Finder, so v1 focuses on Windows 10/11 where the pain point is sharpest. The codebase itself is cross-platform Rust + Tauri v2, and community PRs for macOS/Linux packaging are welcome!
+**Which Macs are supported? What about Linux?**
+All **Apple Silicon Macs (M1–M6, ARM64)** running macOS 12 Monterey or later are supported via the standalone `.dmg` (no Homebrew required). **Intel Macs (`x86_64`)** are intentionally not built. Linux packaging is not planned yet, though community PRs are welcome.
 
 ---
 
 ## For Developers & Contributors
 
 <details>
-<summary><strong>Click to expand prerequisites, quick start, tests, and local Windows build</strong></summary>
+<summary><strong>Click to expand prerequisites, quick start, tests, and local Windows & macOS builds</strong></summary>
 
 ### Prerequisites
 
@@ -154,6 +174,20 @@ npm run check
 ```
 
 UI work follows [`design.md`](design.md) (Hallmark theme "Dose") and `src/tokens.css`.
+
+### Build macOS Apple Silicon `.dmg` Locally
+
+```bash
+# 1. Build minimal LGPL-only libde265 + libheif (zero GPL x265, zero Homebrew leaks)
+bash scripts/build-macos-libheif.sh
+
+# 2. Bundle ad-hoc signed ARM64 .dmg
+PKG_CONFIG_LIBDIR="$PWD/src-tauri/macos-deps/lib/pkgconfig" PKG_CONFIG_PATH="" \
+  npm run tauri build -- --target aarch64-apple-darwin --bundles dmg
+
+# 3. Verify LC_RPATH, otool -L, LICENSES.md, and codesign
+bash scripts/verify-macos-bundle.sh "src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/HEIC to JPG_0.2.0_aarch64.dmg"
+```
 
 ### Build Windows NSIS Installer Locally
 
@@ -194,7 +228,7 @@ heic-to-jpg/
 - **Contributions welcome!** See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CHANGELOG.md`](CHANGELOG.md).
 - **Security & privacy:** See [`SECURITY.md`](SECURITY.md).
 - **License:** Application source code is licensed under the **[MIT License](LICENSE)**.
-- **Third-party libraries:** `libheif` (`heif.dll`) and `libde265` (`libde265.dll`) are dynamically linked under **LGPL-3.0-or-later** without GPL `x265`. See [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) and [`src-tauri/resources/LICENSES.md`](src-tauri/resources/LICENSES.md).
+- **Third-party libraries:** `libheif` (`heif.dll` / `libheif.1.dylib`) and `libde265` (`libde265.dll` / `libde265.0.dylib`) are dynamically linked under **LGPL-3.0-or-later** without GPL `x265`. See [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) and [`src-tauri/resources/LICENSES.md`](src-tauri/resources/LICENSES.md).
 
 <div align="center">
   <br />

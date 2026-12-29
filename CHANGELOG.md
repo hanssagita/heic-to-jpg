@@ -4,6 +4,19 @@ All notable changes to **HEIC to JPG** are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-29
+
+### Added
+
+- Standalone **macOS Apple Silicon (M1–M6, ARM64)** `.dmg` bundle (`~4.1 MB`, macOS 12+) with ad-hoc signing (`"-"`).
+- Reproducible SHA-256-verified minimal LGPL-only `libde265` (`v1.1.3`) + `libheif` (`v1.23.7`) ARM64 build script (`scripts/build-macos-libheif.sh`, zero GPL `x265`).
+- Automated macOS bundle verifier (`scripts/verify-macos-bundle.sh`) checking `LC_RPATH`, `lipo`, `otool -L`, `LICENSES.md`, and `codesign --verify --deep --strict`.
+- `backend-macos` PR job in `.github/workflows/ci.yml` and unified Windows + macOS ARM64 release publishing with combined dot-normalized `SHA256SUMS.txt`.
+
+### Changed
+
+- Updated in-app copy (`DropZone`, `AboutDialog`), `LICENSES.md`, `THIRD_PARTY_LICENSES.md`, `README.md`, `SECURITY.md`, and `CONTRIBUTING.md` for Windows + macOS.
+
 ## [0.1.0] - 2026-12-28
 
 ### Added

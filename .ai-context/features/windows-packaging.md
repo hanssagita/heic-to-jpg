@@ -1,6 +1,6 @@
 # Feature: Windows packaging
 
-<!-- Last updated: 2026-12-28 -->
+<!-- Last updated: 2026-12-29 -->
 
 ## Where it lives
 
@@ -10,7 +10,7 @@
 
 ## Key flows
 
-- Push to `main`, push a `v*` tag, or start the workflow by hand → `windows-latest` (`VCPKGRS_DYNAMIC=1`, `vcpkg install "libheif[core,libde265]:x64-windows"`) → copies `*.dll` into `src-tauri/resources/` → builds NSIS → checks `dumpbin /DEPENDENTS` on `heic-to-jpg.exe` (`heif.dll` imported, no `x265`) and `heif.dll` (no `x265`) → artifact `heic-to-jpg-windows-nsis`.
+- Push to `main`, push a `v*` tag, or start the workflow by hand → `windows-latest` (`VCPKGRS_DYNAMIC=1`, `vcpkg install "libheif[core,libde265]:x64-windows"`) → copies `*.dll` into `src-tauri/resources/` → builds NSIS → checks `dumpbin /DEPENDENTS` on `heic-to-jpg.exe` (`heif.dll` imported, no `x265`) and `heif.dll` (no `x265`) → emits `SHA256SUMS-windows.txt` → artifact `heic-to-jpg-windows-nsis` (merged with `build-macos-arm64` in `publish-release` on `v*` tags).
 
 ## Conventions / gotchas
 

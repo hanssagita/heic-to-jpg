@@ -1,4 +1,4 @@
-name: Build Windows Installer
+name: Build & Release Installers
 
 on:
   workflow_dispatch:
@@ -10,8 +10,6 @@ jobs:
   build-windows:
     name: Windows NSIS (x64)
     runs-on: windows-latest
-    permissions:
-      contents: write
     env:
       VCPKGRS_DYNAMIC: 1
       VCPKG_ROOT: C:\vcpkg
@@ -78,7 +76,7 @@ jobs:
           $exe = Get-ChildItem -Path $dir -Filter "*-setup.exe" | Select-Object -First 1
           if (-not $exe) { throw "NSIS installer *-setup.exe not found in $dir" }
           $hash = (Get-FileHash -Path $exe.FullName -Algorithm SHA256).Hash.ToLower()
-          $sumsPath = Join-Path (Resolve-Path $dir).Path "SHA256SUMS.txt"
+          $sumsPath = Join-Path (Resolve-Path $dir).Path "SHA256SUMS-windows.txt"
           [IO.File]::WriteAllText($sumsPath, "$hash  $($exe.Name)`n", [Text.Encoding]::ASCII)
           Get-Content $sumsPath
 
@@ -88,53 +86,109 @@ jobs:
           name: heic-to-jpg-windows-nsis
           path: |
             src-tauri/target/release/bundle/nsis/*-setup.exe
-            src-tauri/target/release/bundle/nsis/SHA256SUMS.txt
+            src-tauri/target/release/bundle/nsis/SHA256SUMS-windows.txt
           if-no-files-found: error
           retention-days: 30
 
-      - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+  build-macos-arm64:
+    name: macOS DMG (Apple Silicon)
+    runs-on: macos-latest
+    env:
+      CI: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+      - name: Cache minimal LGPL libheif (arm64)
+        id: macos-deps
+        uses: actions/cache@v4
+        with:
+          path: src-tauri/macos-deps
+          key: macos-libheif-arm64-${{ hashFiles('scripts/build-macos-libheif.sh') }}
+      - if: steps.macos-deps.outputs.cache-hit != 'true'
+        name: Build minimal libheif and libde265
+        run: (command -v cmake >/dev/null || brew install cmake) && (command -v pkg-config >/dev/null || brew install pkg-config) && bash scripts/build-macos-libheif.sh
+      - run: npm ci
+      - name: Build ARM64 DMG
+        run: PKG_CONFIG_LIBDIR="$PWD/src-tauri/macos-deps/lib/pkgconfig" PKG_CONFIG_PATH="" npm run tauri build -- --target aarch64-apple-darwin --bundles dmg
+      - name: Verify bundle and write SHA-256 checksum
         run: |
-          $PSNativeCommandUseErrorActionPreference = $false
-          $dir = "src-tauri\target\release\bundle\nsis"
-          $exe = Get-ChildItem -Path $dir -Filter "*-setup.exe" | Select-Object -First 1
-          if (-not $exe) { throw "NSIS installer *-setup.exe not found in $dir" }
-          $sizeMb = [math]::Round($exe.Length / 1MB, 1)
-          $assetName = $exe.Name -replace ' ', '.'
-          $notes = "$env:RUNNER_TEMP\release-notes.md"
-          @(
-            "Free, 100% offline Windows 10/11 (x64) HEIC to JPG converter built with Rust & Tauri v2."
-            ""
-            "### Download"
-            "- **Installer:** ``$assetName`` ($sizeMb MB, current-user install, no admin required)"
-            "- **Checksums:** ``SHA256SUMS.txt``"
-            ""
-            "### SmartScreen note"
-            "This open-source build is not yet code-signed. If Windows SmartScreen appears, verify the SHA-256 hash below and click **More info → Run anyway**."
-            ""
-            "``````powershell"
-            "Get-FileHash "".\$assetName"" -Algorithm SHA256"
-            "``````"
-            ""
-            "### Highlights"
-            "- 100% offline — zero uploads, zero telemetry, zero paywalls, zero Microsoft HEVC codec needed"
-            "- Drag and drop single photos or nested folders (skips ``.MOV``, ``.AAE``, ``.JPG``)"
-            "- Preserves EXIF ``Date Taken``, upright orientation, and iPhone Display P3 color profiles"
-            "- Never overwrites originals; atomic writes, parallel batching, Cancel & Retry"
-            "- Dynamically linked LGPL-3.0 ``libheif`` + ``libde265`` (no GPL ``x265``)"
-          ) | Set-Content -Path $notes -Encoding utf8
-          $viewOut = & gh release view "$env:TAG" 2>&1 | Out-String
-          $viewCode = $LASTEXITCODE
-          if ($viewCode -eq 0) {
-            gh release upload "$env:TAG" "$($exe.FullName)" "$dir\SHA256SUMS.txt" --clobber
-          } elseif ($viewOut -match 'release not found') {
-            gh release create "$env:TAG" "$($exe.FullName)" "$dir\SHA256SUMS.txt" --title "HEIC to JPG $env:TAG" --notes-file "$notes"
-          } else {
-            Write-Error $viewOut
-            exit $viewCode
-          }
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dir="src-tauri/target/aarch64-apple-darwin/release/bundle/dmg"
+          dmg="$(find "$dir" -maxdepth 1 -name '*.dmg' | head -n 1)"
+          test -n "$dmg" && bash scripts/verify-macos-bundle.sh "$dmg"
+          printf '%s  %s\n' "$(shasum -a 256 "$dmg" | awk '{print $1}')" "$(basename "$dmg")" > "$dir/SHA256SUMS-macos.txt"
+          cat "$dir/SHA256SUMS-macos.txt"
+      - name: Upload macOS DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: heic-to-jpg-macos-arm64-dmg
+          path: |
+            src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/*.dmg
+            src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/SHA256SUMS-macos.txt
+          if-no-files-found: error
+          retention-days: 30
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [build-windows, build-macos-arm64]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: Merge checksums and publish Release
+        run: |
+          set -euo pipefail
+          win_exe="$(find release-assets -maxdepth 1 -name '*-setup.exe' | head -n 1)"
+          mac_dmg="$(find release-assets -maxdepth 1 -name '*.dmg' | head -n 1)"
+          test -n "$win_exe" && test -n "$mac_dmg"
+          win_name="$(basename "$win_exe" | tr ' ' '.')"
+          mac_name="$(basename "$mac_dmg" | tr ' ' '.')"
+          awk '{hash=$1; sub(/^[^ ]+  /,""); gsub(/ /,"."); print hash "  " $0}' release-assets/SHA256SUMS-windows.txt release-assets/SHA256SUMS-macos.txt | LC_ALL=C sort -k2 > release-assets/SHA256SUMS.txt
+          win_mb="$(awk -v b="$(stat -c%s "$win_exe")" 'BEGIN{printf "%.1f", b/1048576}')"
+          mac_mb="$(awk -v b="$(stat -c%s "$mac_dmg")" 'BEGIN{printf "%.1f", b/1048576}')"
+          cat > release-notes.md <<EOF
+          Free, 100% offline HEIC to JPG converter for Windows 10/11 (x64) and macOS Apple Silicon (M1-M6, ARM64), built with Rust & Tauri v2.
+
+          ### Downloads
+          - **Windows 10/11 (x64):** \`$win_name\` ($win_mb MB, current-user NSIS installer)
+          - **macOS Apple Silicon (ARM64):** \`$mac_name\` ($mac_mb MB, macOS 12+ drag-to-Applications)
+          - **Checksums:** \`SHA256SUMS.txt\`
+
+          ### First-launch notes (unsigned open-source builds)
+          - **Windows SmartScreen:** Verify hash (\`Get-FileHash ".\\$win_name" -Algorithm SHA256\`), then click **More info → Run anyway**.
+          - **macOS Gatekeeper:** Verify hash (\`shasum -a 256 "$mac_name"\`), open **System Settings → Privacy & Security → Open Anyway**, or run \`xattr -cr "/Applications/HEIC to JPG.app"\`.
+
+          ### Highlights
+          - 100% offline: zero uploads, zero telemetry, zero paywalls, zero extra codecs required
+          - Drag-and-drop single photos or nested folders (skips \`.MOV\`, \`.AAE\`, \`.JPG\`)
+          - Preserves EXIF \`Date Taken\`, upright orientation, and iPhone Display P3 color profiles
+          - Dynamically linked LGPL-3.0 \`libheif\` + \`libde265\` (zero GPL \`x265\`), verified by \`dumpbin\` / \`otool -L\` + \`codesign\`
+          EOF
+          set +e
+          view_out="$(gh release view "$TAG" 2>&1)"
+          view_code=$?
+          set -e
+          if [ "$view_code" -eq 0 ]; then
+            gh release upload "$TAG" "$win_exe" "$mac_dmg" release-assets/SHA256SUMS.txt --clobber
+          elif printf '%s' "$view_out" | grep -qi 'release not found'; then
+            gh release create "$TAG" "$win_exe" "$mac_dmg" release-assets/SHA256SUMS.txt --title "HEIC to JPG $TAG" --notes-file release-notes.md
+          else
+            printf '%s\n' "$view_out" >&2
+            exit "$view_code"
+          fi

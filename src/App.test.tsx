@@ -14,6 +14,9 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: 'HEIC to JPG' })).toBeInTheDocument();
     expect(screen.getByText('Works offline')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Drop iPhone or iPad photos here' })).toBeVisible();
+    expect(
+      screen.getByText('HEIC and HEIF files. Everything stays on your computer.'),
+    ).toBeVisible();
     expect(screen.getByRole('button', { name: 'Add photos' })).toHaveClass('bg-accent');
     expect(screen.getByRole('button', { name: 'Add folder' })).toBeEnabled();
     expect(screen.getByText('92%')).toBeInTheDocument();
@@ -179,8 +182,11 @@ describe('App', () => {
     const dialog = screen.getByRole('dialog');
     const closeBtn = screen.getByRole('button', { name: 'Close' });
     expect(closeBtn).toHaveFocus();
+    expect(dialog).toHaveTextContent('your computer');
     expect(dialog).toHaveTextContent('heif.dll');
+    expect(dialog).toHaveTextContent('libheif.dylib');
     expect(dialog).toHaveTextContent('libde265.dll');
+    expect(dialog).toHaveTextContent('libde265.dylib');
     expect(dialog).toHaveTextContent('LGPL 3.0');
     expect(dialog).toHaveTextContent('LICENSES.md');
     await user.keyboard('{Escape}');

@@ -16,7 +16,8 @@ Read [`AGENTS.md`](AGENTS.md) and [`docs/architecture.md`](docs/architecture.md)
 - **Node.js** 20+ and `npm`
 - **Rust** stable toolchain (`rust-version = "1.94"`) via `rustup`
 - **Dynamic `libheif`:**
-  - macOS: `brew install libheif`
+  - macOS (dev): `brew install libheif`
+  - macOS (release `.dmg`, zero GPL `x265`): `bash scripts/build-macos-libheif.sh` → build with `PKG_CONFIG_LIBDIR="$PWD/src-tauri/macos-deps/lib/pkgconfig" PKG_CONFIG_PATH="" npm run tauri build -- --target aarch64-apple-darwin --bundles dmg` → verify with `bash scripts/verify-macos-bundle.sh "<path>.dmg"`
   - Windows: `vcpkg install "libheif[core,libde265]:x64-windows"` with `VCPKGRS_DYNAMIC=1`
 
 ```bash

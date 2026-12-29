@@ -27,11 +27,11 @@ Core Domain (src-tauri/src/core/)     ← pure Rust, zero Tauri runtime dependen
 - **Backend:** snake_case modules/commands (`commands/health.rs`), `#[serde(rename_all = "camelCase")]` on IPC DTOs, inline `#[cfg(test)] mod tests`.
 - **Errors:** Backend returns structured `Result<T, String>` (never `.unwrap()` on runtime/user input). Frontend wraps IPC errors in `src/lib/tauri.ts` and surfaces accessible `role="alert"` banners in the UI.
 
-## Windows Packaging Decisions
+## Windows & macOS Packaging Decisions
 
-- **Installer:** NSIS (`-setup.exe`), `installMode: "currentUser"` (no admin UAC prompt).
-- **WebView2:** `embedBootstrapper` (~1.8 MB overhead; ensures WebView2 exists on Windows 10 machines without bundling the full ~180 MB runtime).
-- **CI:** GitHub Actions `windows-latest` compiles native MSVC binaries and uploads the NSIS installer artifact.
+- **Windows installer:** NSIS (`-setup.exe`), `installMode: "currentUser"` (no admin UAC prompt), embedded WebView2 bootstrapper (~1.8 MB overhead).
+- **macOS installer (Apple Silicon only):** `.dmg` configured via `src-tauri/tauri.macos.conf.json` (`minimumSystemVersion: "12.0"`, ad-hoc `signingIdentity: "-"`). Minimal LGPL-only `libheif.1.dylib` + `libde265.0.dylib` (compiled via `scripts/build-macos-libheif.sh`, zero GPL `x265`) are bundled into `Contents/Frameworks/` and verified by `scripts/verify-macos-bundle.sh`.
+- **Unified CI:** `.github/workflows/build-windows.yml` runs `windows-latest` and `macos-latest` in parallel, then publishes both installers and a combined `SHA256SUMS.txt` from `publish-release` on `v*` tags.
 
 ## Planned HEIC → JPG Engine (Next Phase — Not Yet Implemented)
 
