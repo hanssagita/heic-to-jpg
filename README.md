@@ -27,16 +27,45 @@ No paywalls. No "Go Pro" traps. No cloud uploads. Just drag, drop, done.
   <a href="https://github.com/hanssagita/heic-to-jpg/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/hanssagita/heic-to-jpg/ci.yml?branch=main&label=CI" alt="CI status" /></a>
 </p>
 
+<p>
+  <a href="#how-to-use-in-3-steps">How to Use</a> &nbsp;·&nbsp;
+  <a href="#why-people-switch">Compare</a> &nbsp;·&nbsp;
+  <a href="#what-you-actually-get">Features</a> &nbsp;·&nbsp;
+  <a href="#install-in-30-seconds">Install</a> &nbsp;·&nbsp;
+  <a href="#verifiably-offline--zero-uploads-zero-tracking">Offline Proof</a> &nbsp;·&nbsp;
+  <a href="#faq">FAQ</a>
+</p>
+
 <br />
 
 <p align="center">
-  <img src="docs/screenshots/v0-2-0-app-home.jpg" alt="HEIC to JPG v0.2.0 cross-platform home screen showing drag-and-drop area, quality slider, and destination controls" width="52%" />
-  &nbsp;
-  <img src="docs/screenshots/app-home.jpg" alt="HEIC to JPG running natively on Windows 10/11" width="44%" />
+  <img src="docs/screenshots/demo-promo.gif" alt="HEIC to JPG v0.2.0 animated demo showing Windows and macOS ARM64 support, drag-and-drop batch conversion, and offline proof" width="860" />
 </p>
-<p align="center"><sub>Left: <strong>v0.2.0</strong> cross-platform UI (rendered from built frontend) &nbsp;·&nbsp; Right: Live on <strong>Windows 10/11</strong></sub></p>
+<p align="center"><sub><strong>28-second overview:</strong> Drop single photos or nested folders &nbsp;·&nbsp; 4.6 MB Windows &amp; 4.1 MB macOS Apple Silicon &nbsp;·&nbsp; 100% offline &amp; free forever</sub></p>
 
 </div>
+
+---
+
+## Built for Everyday iPhone → PC & Mac Moments
+
+- **Job, school, or government upload rejected `.HEIC`?** Drop the photo in, convert to clean `.JPG`, upload right away.
+- **Dumping a whole vacation folder from your iPhone?** It scans subfolders recursively and skips `.MOV` Live Photos, `.AAE` sidecars, `.JPG` files, and duplicates automatically.
+- **Sharing photos from Mac to Windows or Android friends?** Convert batches with a real quality slider (`60%–100%`) instead of fighting Finder Quick Actions or watching Preview stall on large sets.
+- **Converting private family photos or ID scans?** Turn Wi-Fi completely off — nothing ever leaves your computer.
+
+---
+
+## How to Use in 3 Steps
+
+<p align="center">
+  <img src="docs/screenshots/howto-walkthrough.gif" alt="Real v0.2.0 app walkthrough: clicking Add folder, adjusting Quality slider from 82% to 92%, clicking Convert, and revealing 6 saved JPG files" width="760" />
+</p>
+<p align="center"><sub>Real <strong>v0.2.0</strong> compiled UI walkthrough &nbsp;·&nbsp; Zero cloud calls &nbsp;·&nbsp; Originals never overwritten</sub></p>
+
+1. **Add photos or a folder:** Drag and drop `.heic` / `.heif` files or click **Add folder** — nested folders work automatically, and non-HEIC files (`.MOV`, `.AAE`, `.JPG`) are skipped cleanly.
+2. **Pick quality & destination:** Slide **Quality** (`60%–100%`, default `92%`, remembered locally) and save either next to the originals or inside a custom folder (preserving subfolder structure).
+3. **Click Convert:** Watch live progress row by row, cancel or retry failed items anytime, then click **Show in folder** to open your clean `.jpg` files.
 
 ---
 
@@ -61,12 +90,6 @@ Tired of hitting a paywall just to view photos from your own iPhone? Or fighting
 
 ### Smooth batch conversion for single photos or entire folders
 
-Drop individual `.heic` / `.heif` photos or an entire nested iPhone backup folder onto the window. It scans recursively, skips `.MOV` (Live Photos), `.AAE`, `.JPG`, and duplicates automatically, and mirrors your subfolder structure when saving to a custom folder.
-
-<p align="center">
-  <img src="docs/screenshots/batch-queue.jpg" alt="HEIC to JPG active batch queue with multiple iPhone HEIC photos ready to convert" width="680" />
-</p>
-
 - **Fast multi-core engine:** Parallel Rust processing capped at `max(1, cores - 1)` so your computer stays responsive while converting big folders.
 - **Photos look right the first time:** Preserves EXIF metadata (including `Date Taken`), normalizes orientation so portraits never turn sideways, and keeps embedded ICC color profiles (such as iPhone Display P3).
 - **Safe, non-destructive saves:** Never overwrites originals (auto-renames `photo (1).jpg`, `photo (2).jpg`) and writes atomically via temp file + rename.
@@ -74,11 +97,7 @@ Drop individual `.heic` / `.heif` photos or an entire nested iPhone backup folde
 
 ### Ridiculously tiny — 4.6 MB on Windows, 4.1 MB on macOS, zero bloat
 
-Built with native **Rust + Tauri v2** (using the OS WebView instead of shipping a second Chrome browser like Electron). The Windows installer is **4,703 KB (~4.6 MB)** and the macOS Apple Silicon `.dmg` is **~4.1 MB** — roughly 11–48× smaller than typical desktop converters.
-
-<p align="center">
-  <img src="docs/screenshots/installer-size-4-6mb.jpg" alt="Windows installer file HEIC to JPG_0.1.0_x64-setup.exe showing 4,703 KB size" width="760" />
-</p>
+Built with native **Rust + Tauri v2** (using the OS WebView instead of shipping a second Chrome browser like Electron). On live `v0.2.0` GitHub Releases, the Windows installer is **4.59 MB (~4.6 MB)** and the macOS Apple Silicon `.dmg` is **4.15 MB (~4.1 MB)** — roughly 11–48× smaller than typical desktop converters.
 
 ### Verifiably offline — zero uploads, zero tracking
 
@@ -87,6 +106,29 @@ Turn your Wi-Fi off and it works identically. Even the built-in `About` dialog c
 <p align="center">
   <img src="docs/screenshots/v0-2-0-about-lgpl.jpg" alt="Offline v0.2.0 About dialog displaying version 0.2.0, offline guarantee, and dual Windows/macOS LGPL 3.0 open-source license notices" width="660" />
 </p>
+
+<details>
+<summary><strong>View static screenshots (Windows &amp; cross-platform UI)</strong></summary>
+
+<br />
+
+<p align="center">
+  <img src="docs/screenshots/v0-2-0-app-home.jpg" alt="HEIC to JPG v0.2.0 cross-platform home screen showing drag-and-drop area, quality slider, and destination controls" width="52%" />
+  &nbsp;
+  <img src="docs/screenshots/app-home.jpg" alt="HEIC to JPG running natively on Windows 10/11" width="44%" />
+</p>
+<p align="center"><sub>Left: <strong>v0.2.0</strong> cross-platform UI (rendered from built frontend) &nbsp;·&nbsp; Right: Live on <strong>Windows 10/11</strong></sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/batch-queue.jpg" alt="HEIC to JPG active batch queue with multiple iPhone HEIC photos ready to convert" width="680" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/installer-size-4-6mb.jpg" alt="Windows installer file HEIC to JPG_0.1.0_x64-setup.exe showing 4,703 KB size (v0.1.0 reference)" width="760" />
+</p>
+<p align="center"><sub>Reference Windows Explorer screenshot from <code>v0.1.0</code> (<code>4,703 KB</code>). Live <code>v0.2.0</code> release sizes: Windows <strong>4.59 MB</strong> · macOS ARM64 <strong>4.15 MB</strong>.</sub></p>
+
+</details>
 
 ---
 
