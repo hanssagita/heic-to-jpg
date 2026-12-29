@@ -29,7 +29,12 @@ No paywalls. No "Go Pro" traps. No cloud uploads. Just drag, drop, done.
 
 <br />
 
-<img src="docs/screenshots/app-home.jpg" alt="HEIC to JPG Windows app home screen showing drag-and-drop area, quality slider, and destination controls" width="720" />
+<p align="center">
+  <img src="docs/screenshots/v0-2-0-app-home.jpg" alt="HEIC to JPG v0.2.0 cross-platform home screen showing drag-and-drop area, quality slider, and destination controls" width="52%" />
+  &nbsp;
+  <img src="docs/screenshots/app-home.jpg" alt="HEIC to JPG running natively on Windows 10/11" width="44%" />
+</p>
+<p align="center"><sub>Left: <strong>v0.2.0</strong> cross-platform UI (rendered from built frontend) &nbsp;·&nbsp; Right: Live on <strong>Windows 10/11</strong></sub></p>
 
 </div>
 
@@ -37,16 +42,18 @@ No paywalls. No "Go Pro" traps. No cloud uploads. Just drag, drop, done.
 
 ## Why People Switch
 
-Tired of hitting a paywall just to view photos from your own iPhone? Or nervously uploading family photos to random ad-filled websites?
+Tired of hitting a paywall just to view photos from your own iPhone? Or fighting clunky built-in Mac tools and ad-filled upload websites?
 
-| Feature              | **HEIC to JPG (This App)** | Paid Desktop Converters | Free Online Websites | Microsoft HEVC Codec |
-| -------------------- | :------------------------: | :---------------------: | :------------------: | :------------------: |
-| **Price**            |      **Free forever**      |    `$9 – $30` / Pro     |  Free (ads / caps)   | `$0.99` (per store)  |
-| **100% Offline**     | **Yes (0 network perms)**  |         Varies          |  **No (uploads!)**   |         Yes          |
-| **Installer Size**   |    **4.6 MB / 4.1 MB**     |      50 – 200+ MB       |         N/A          |   Store dependency   |
-| **Batch Folders**    |     **Unlimited free**     |   Often locked to Pro   |     Strict caps      |    Manual Save As    |
-| **No "Go Pro" Nags** |          **Yes**           |           No            |          No          |         Yes          |
-| **Open Source**      |    **Yes (MIT + LGPL)**    |           No            |          No          |          No          |
+| Feature             | **HEIC to JPG (This App)** | Paid Desktop Apps  | macOS Preview / Quick Actions | Free Online Websites | Microsoft HEVC Codec |
+| ------------------- | :------------------------: | :----------------: | :---------------------------: | :------------------: | :------------------: |
+| **Price**           |      **Free forever**      |  `$9 – $30` / Pro  |             Free              |  Free (ads / caps)   | `$0.99` (per store)  |
+| **Platform**        |  **Win x64 + Mac M1–M6**   |  Win / Mac varies  |          macOS only           |       Browser        |     Windows only     |
+| **100% Offline**    | **Yes (0 network perms)**  |       Varies       |              Yes              |  **No (uploads!)**   |         Yes          |
+| **Installer Size**  |    **4.6 MB / 4.1 MB**     |    50 – 200+ MB    |           Built-in            |         N/A          |   Store dependency   |
+| **Quality Slider**  |  **Yes (60%–100% saved)**  |        Yes         |    **No** in Quick Actions    |        Rarely        |         N/A          |
+| **Nested Folders**  |     **Unlimited free**     | Often locked (Pro) |  **No** (clutters originals)  |     Strict caps      |    Manual Save As    |
+| **Large Batch RAM** | **Parallel capped engine** |       Varies       |   Preview hangs on big sets   |    Upload limits     |         N/A          |
+| **Open Source**     |    **Yes (MIT + LGPL)**    |         No         |              No               |          No          |          No          |
 
 ---
 
@@ -60,14 +67,14 @@ Drop individual `.heic` / `.heif` photos or an entire nested iPhone backup folde
   <img src="docs/screenshots/batch-queue.jpg" alt="HEIC to JPG active batch queue with multiple iPhone HEIC photos ready to convert" width="680" />
 </p>
 
-- **Fast multi-core engine:** Parallel Rust processing capped at `max(1, cores - 1)` so your PC stays responsive while converting big folders.
+- **Fast multi-core engine:** Parallel Rust processing capped at `max(1, cores - 1)` so your computer stays responsive while converting big folders.
 - **Photos look right the first time:** Preserves EXIF metadata (including `Date Taken`), normalizes orientation so portraits never turn sideways, and keeps embedded ICC color profiles (such as iPhone Display P3).
 - **Safe, non-destructive saves:** Never overwrites originals (auto-renames `photo (1).jpg`, `photo (2).jpg`) and writes atomically via temp file + rename.
 - **Full control:** Adjustable JPG quality slider (`60%–100%`, default `92%`, remembered locally), live progress, mid-batch `Cancel`, `Retry failed` / `Retry cancelled`, `Remove`, `Clear`, and one-click `Show in folder`.
 
 ### Ridiculously tiny — 4.6 MB on Windows, 4.1 MB on macOS, zero bloat
 
-Built with native **Rust + Tauri v2** (using the OS WebView instead of shipping a second Chrome browser like Electron). The Windows installer is **4,703 KB (~4.6 MB)** and the macOS Apple Silicon `.dmg` is **~4.1 MB** — roughly 11–43× smaller than typical desktop converters.
+Built with native **Rust + Tauri v2** (using the OS WebView instead of shipping a second Chrome browser like Electron). The Windows installer is **4,703 KB (~4.6 MB)** and the macOS Apple Silicon `.dmg` is **~4.1 MB** — roughly 11–48× smaller than typical desktop converters.
 
 <p align="center">
   <img src="docs/screenshots/installer-size-4-6mb.jpg" alt="Windows installer file HEIC to JPG_0.1.0_x64-setup.exe showing 4,703 KB size" width="760" />
@@ -78,7 +85,7 @@ Built with native **Rust + Tauri v2** (using the OS WebView instead of shipping 
 Turn your Wi-Fi off and it works identically. Even the built-in `About` dialog contains zero external links, and the Tauri capability manifest ([`src-tauri/capabilities/default.json`](src-tauri/capabilities/default.json)) grants **zero network permissions**. Read the full breakdown in [`SECURITY.md`](SECURITY.md).
 
 <p align="center">
-  <img src="docs/screenshots/about-offline-lgpl.jpg" alt="Offline About dialog displaying version 0.1.0, offline guarantee, and LGPL 3.0 open-source license notices" width="660" />
+  <img src="docs/screenshots/v0-2-0-about-lgpl.jpg" alt="Offline v0.2.0 About dialog displaying version 0.2.0, offline guarantee, and dual Windows/macOS LGPL 3.0 open-source license notices" width="660" />
 </p>
 
 ---
