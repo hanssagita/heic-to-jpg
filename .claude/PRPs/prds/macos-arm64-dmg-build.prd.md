@@ -162,7 +162,7 @@ The minimum release that validates macOS Apple Silicon support:
 | # | Phase | Description | Status | Parallel | Depends | PRP Plan |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Cross-Platform UI Copy & LGPL Notices | Remove Windows-only UI wording (`this PC`, `heif.dll`-only) and update bundled `LICENSES.md` + `THIRD_PARTY_LICENSES.md` for Windows + macOS | complete | with 2 | - | `.claude/PRPs/reports/cross-platform-ui-copy-and-lgpl-notices-report.md` |
-| 2 | Minimal LGPL `libheif` Build & macOS ARM64 `.dmg` Bundling | Add pinned zero-`x265` CMake build script, `build.rs` `@rpath`, `tauri.macos.conf.json`, and `otool`/`codesign` bundle verifier; build & verify `.dmg` locally | pending | with 1 | - | - |
+| 2 | Minimal LGPL `libheif` Build & macOS ARM64 `.dmg` Bundling | Add pinned zero-`x265` CMake build script, `build.rs` `@rpath`, `tauri.macos.conf.json`, and `otool`/`codesign` bundle verifier; build & verify `.dmg` locally | complete | with 1 | - | `.claude/PRPs/reports/minimal-lgpl-libheif-and-macos-dmg-report.md` |
 | 3 | macOS CI & Unified Multi-OS GitHub Release Workflow | Add `backend-macos` to `ci.yml` and upgrade release workflow to parallel Windows + macOS ARM64 builds + single `publish-release` with combined `SHA256SUMS.txt` | pending | - | 1, 2 | - |
 | 4 | README, Security & Developer Docs Update | Add macOS Apple Silicon Download CTA, Gatekeeper + `shasum -a 256` guide, updated FAQ, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, and `.ai-context/` | pending | - | 3 | - |
 | 5 | `v0.2.0` Bump, Apple Silicon Smoke Test & Public Release | Bump version to `0.2.0`, smoke-test `.dmg` end-to-end on Apple Silicon Mac, push `main` + `v0.2.0` tag, and verify live dual-OS GitHub Release | pending | - | 4 | - |

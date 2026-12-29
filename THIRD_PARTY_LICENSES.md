@@ -39,8 +39,8 @@ All active dependencies use permissive open-source licenses except `libheif` and
 - [x] Bundle LGPL-3.0 attribution notice & written source offer in installer (`src-tauri/resources/LICENSES.md`).
 - [x] Show the same LGPL-3.0 attribution notice in the app About dialog (Phase 9).
 - [ ] Verify green Windows CI build & downloaded installer DLLs on Windows laptop (Phase 10).
-- [ ] Bundle minimal ARM64 `libheif.*.dylib` and `libde265.*.dylib` in `Contents/Frameworks/` with `@rpath` and zero GPL `x265` (macOS Phase 2).
-- [ ] Add automated `otool -L` and `codesign --verify --deep --strict` verification (macOS Phases 2–3).
+- [x] Bundle minimal ARM64 `libheif.*.dylib` and `libde265.*.dylib` in `Contents/Frameworks/` with `@rpath` and zero GPL `x265` (macOS Phase 2).
+- [x] Add automated `otool -L` and `codesign --verify --deep --strict` verification script (`scripts/verify-macos-bundle.sh`; wired into CI in Phase 3).
 
 ### Patent Review Checkpoint (Pre-Launch)
 
