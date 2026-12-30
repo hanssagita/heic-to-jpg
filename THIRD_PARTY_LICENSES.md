@@ -29,7 +29,7 @@ All active dependencies use permissive open-source licenses except `libheif` and
 
 `libheif` and `libde265` are shipped dynamically without GPL `x265`:
 
-- **Windows (x64):** Installed via `vcpkg install "libheif[core,libde265]:x64-windows"` and shipped in `src-tauri/resources/` next to `heic-to-jpg.exe`.
+- **Windows (x64 NSIS & Microsoft Store MSIX):** Installed via `vcpkg install "libheif[core,libde265]:x64-windows"` and shipped in `src-tauri/resources/` (NSIS) or MSIX package root next to `heic-to-jpg.exe`. Full MIT app source and CI build scripts are published at `https://github.com/hanssagita/heic-to-jpg`.
 - **macOS (Apple Silicon ARM64):** Built from pinned upstream source tarballs via `scripts/build-macos-libheif.sh` (`-DWITH_DE265=ON -DWITH_X265=OFF`, `@rpath`) and bundled into `HEIC to JPG.app/Contents/Frameworks/`.
 
 ### LGPL-3.0 Checklist (Required Before Shipping `libheif`)

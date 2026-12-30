@@ -6,7 +6,7 @@ This offline desktop application uses the following open-source libraries.
 
 The following libraries are dynamically linked as separate, replaceable shared libraries:
 
-- **Windows:** `heif.dll` and `libde265.dll` alongside `heic-to-jpg.exe`
+- **Windows (NSIS & Microsoft Store MSIX):** `heif.dll` and `libde265.dll` alongside `heic-to-jpg.exe`
 - **macOS (Apple Silicon):** `libheif.*.dylib` and `libde265.*.dylib` inside `HEIC to JPG.app/Contents/Frameworks/`
 
 Upstream sources:

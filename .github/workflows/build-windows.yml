@@ -90,6 +90,48 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - name: Package and verify Windows MSIX (Microsoft Store)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ver = (node scripts/msix-manifest.mjs --print-version).Trim()
+          if ($LASTEXITCODE -ne 0 -or -not $ver) { throw "Failed to resolve MSIX version" }
+          $stage = "src-tauri\target\release\msix-staging"
+          $outDir = "src-tauri\target\release\bundle\msix"
+          Remove-Item -Recurse -Force $stage, $outDir -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory -Force -Path "$stage\Assets", $outDir | Out-Null
+          Copy-Item "src-tauri\target\release\heic-to-jpg.exe", "src-tauri\resources\*.dll", "src-tauri\resources\LICENSES.md" "$stage\" -Force
+          Copy-Item "src-tauri\icons\StoreLogo.png", "src-tauri\icons\Square44x44Logo.png", "src-tauri\icons\Square71x71Logo.png", "src-tauri\icons\Square150x150Logo.png", "src-tauri\icons\Square310x310Logo.png" "$stage\Assets\" -Force
+          node scripts/msix-manifest.mjs --out "$stage\AppxManifest.xml"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $makeAppx = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin" -Directory | Where-Object { $_.Name -match '^10\.' } | Sort-Object { [version]$_.Name } -Descending | ForEach-Object { Join-Path $_.FullName "x64\makeappx.exe" } | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $makeAppx) { throw "makeappx.exe not found" }
+          $msixName = "HEIC-to-JPG-Lite-Offline_${ver}_x64.msix"
+          $msixPath = Join-Path $outDir $msixName
+          & $makeAppx pack /v /d $stage /p $msixPath /o
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = [IO.Compression.ZipFile]::OpenRead((Resolve-Path $msixPath).Path)
+          try {
+            $entries = $zip.Entries | ForEach-Object { $_.FullName -replace '\\', '/' }
+            foreach ($req in @("AppxManifest.xml", "heic-to-jpg.exe", "heif.dll", "libde265.dll", "LICENSES.md", "Assets/StoreLogo.png", "Assets/Square44x44Logo.png", "Assets/Square150x150Logo.png")) {
+              if ($entries -notcontains $req) { throw "Missing required MSIX entry: $req" }
+            }
+            if ($entries | Where-Object { $_ -match 'x265' }) { throw "Unexpected GPL x265 file inside MSIX" }
+          } finally { $zip.Dispose() }
+          $hash = (Get-FileHash -Path $msixPath -Algorithm SHA256).Hash.ToLower()
+          [IO.File]::WriteAllText((Join-Path (Resolve-Path $outDir).Path "SHA256SUMS-msix.txt"), "$hash  $msixName`n", [Text.Encoding]::ASCII)
+
+      - name: Upload Windows MSIX artifact (Microsoft Store)
+        uses: actions/upload-artifact@v4
+        with:
+          name: heic-to-jpg-windows-msix
+          path: |
+            src-tauri/target/release/bundle/msix/*.msix
+            src-tauri/target/release/bundle/msix/SHA256SUMS-msix.txt
+          if-no-files-found: error
+          retention-days: 30
+
   build-macos-arm64:
     name: macOS DMG (Apple Silicon)
     runs-on: macos-latest
