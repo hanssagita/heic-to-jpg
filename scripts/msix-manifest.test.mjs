@@ -66,6 +66,7 @@ describe('renderAppxManifest and CLI', () => {
     expect(xml).toContain('<rescap:Capability Name="runFullTrust" />');
     expect(xml).not.toContain('internetClient');
     expect(xml).not.toContain('privateNetworkClientServer');
+    expect(xml).not.toContain('Square310x310Logo');
     for (const icon of REQUIRED_MSIX_ICONS) {
       expect(xml).toContain(`Assets\\${icon}`);
     }

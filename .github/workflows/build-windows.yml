@@ -101,7 +101,7 @@ jobs:
           Remove-Item -Recurse -Force $stage, $outDir -ErrorAction SilentlyContinue
           New-Item -ItemType Directory -Force -Path "$stage\Assets", $outDir | Out-Null
           Copy-Item "src-tauri\target\release\heic-to-jpg.exe", "src-tauri\resources\*.dll", "src-tauri\resources\LICENSES.md" "$stage\" -Force
-          Copy-Item "src-tauri\icons\StoreLogo.png", "src-tauri\icons\Square44x44Logo.png", "src-tauri\icons\Square71x71Logo.png", "src-tauri\icons\Square150x150Logo.png", "src-tauri\icons\Square310x310Logo.png" "$stage\Assets\" -Force
+          Copy-Item "src-tauri\icons\StoreLogo.png", "src-tauri\icons\Square44x44Logo.png", "src-tauri\icons\Square71x71Logo.png", "src-tauri\icons\Square150x150Logo.png" "$stage\Assets\" -Force
           node scripts/msix-manifest.mjs --out "$stage\AppxManifest.xml"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $makeAppx = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin" -Directory | Where-Object { $_.Name -match '^10\.' } | Sort-Object { [version]$_.Name } -Descending | ForEach-Object { Join-Path $_.FullName "x64\makeappx.exe" } | Where-Object { Test-Path $_ } | Select-Object -First 1
