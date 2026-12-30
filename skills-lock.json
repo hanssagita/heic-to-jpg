@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "logo-design-generator": {
+      "commit": "1a0f1ce94fc063c1e59e09b6a799a162ef81f734",
+      "computedHash": "759adc8f29dfa3cad78d8df2ebe21bb0eae4d6f1578069f7ad172201c6ecb078",
+      "skillPath": "guides/design/logo-design-generator/SKILL.md",
+      "source": "spirit-sh/superpowers",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
