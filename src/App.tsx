@@ -23,7 +23,10 @@ export function App() {
     <div className="flex min-h-screen flex-col">
       <header className="border-b border-rule">
         <div className="mx-auto flex h-14 w-full max-w-3xl items-center justify-between px-6">
-          <h1 className="text-lg">HEIC to JPG</h1>
+          <div className="flex items-center gap-2.5">
+            <img src="/app-icon.svg" alt="" aria-hidden="true" className="size-7 shrink-0" />
+            <h1 className="text-lg">HEIC to JPG</h1>
+          </div>
           <div className="flex items-center gap-3">
             <p className="text-sm text-muted">Works offline</p>
             <button

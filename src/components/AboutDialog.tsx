@@ -59,11 +59,14 @@ export function AboutDialog({ open, onClose }: AboutDialogProps) {
         className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-card bg-paper p-6 shadow-lift"
       >
         <div className="flex items-start justify-between gap-4">
-          <div>
-            <h2 id="about-title" className="text-xl text-ink">
-              About HEIC to JPG
-            </h2>
-            <p className="num mt-1 text-sm text-muted">Version 1.0.0</p>
+          <div className="flex items-center gap-3">
+            <img src="/app-icon.svg" alt="" aria-hidden="true" className="size-10 shrink-0" />
+            <div>
+              <h2 id="about-title" className="text-xl text-ink">
+                About HEIC to JPG
+              </h2>
+              <p className="num mt-1 text-sm text-muted">Version 1.0.0</p>
+            </div>
           </div>
           <button
             ref={xRef}

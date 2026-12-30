@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#21966B" />
+      <stop offset="55%" stop-color="#177854" />
+      <stop offset="100%" stop-color="#0D4F38" />
+    </linearGradient>
+    <linearGradient id="viewportBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#156E4F" />
+      <stop offset="100%" stop-color="#0A3F2D" />
+    </linearGradient>
+    <linearGradient id="backCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#BCEBD3" />
+      <stop offset="100%" stop-color="#8FD4B3" />
+    </linearGradient>
+    <clipPath id="photoClip">
+      <rect x="404" y="328" width="384" height="304" rx="44" />
+    </clipPath>
+    <filter id="cardShadow" x="-18%" y="-18%" width="140%" height="140%">
+      <feDropShadow dx="-4" dy="22" stdDeviation="22" flood-color="#06281C" flood-opacity="0.38" />
+    </filter>
+    <filter id="badgeShadow" x="-22%" y="-22%" width="145%" height="145%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#06281C" flood-opacity="0.36" />
+    </filter>
+  </defs>
+
+  <!-- Full-bleed Hallmark Dose emerald squircle -->
+  <rect x="32" y="32" width="960" height="960" rx="228" fill="url(#bg)" />
+  <rect x="40" y="40" width="944" height="944" rx="220" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="6" />
+
+  <!-- Back incoming HEIC photo card -->
+  <g transform="rotate(-10 430 485)">
+    <rect x="182" y="232" width="468" height="468" rx="78" fill="url(#backCard)" />
+    <rect x="228" y="278" width="376" height="288" rx="42" fill="#14694B" fill-opacity="0.34" />
+    <rect x="228" y="606" width="168" height="28" rx="14" fill="#125C42" fill-opacity="0.32" />
+  </g>
+
+  <!-- Front converted JPG photo card -->
+  <g transform="rotate(5 596 518)" filter="url(#cardShadow)">
+    <rect x="358" y="282" width="476" height="476" rx="82" fill="#FAF8F1" />
+    <!-- Clipped emerald sky viewport -->
+    <g clip-path="url(#photoClip)">
+      <rect x="404" y="328" width="384" height="304" fill="url(#viewportBg)" />
+      <!-- Warm sun -->
+      <circle cx="508" cy="426" r="46" fill="#F5C348" />
+      <!-- Crisp layered geometric peaks -->
+      <path d="M 384 646 L 542 464 Q 560 444 578 464 L 664 562 L 704 514 Q 720 496 736 514 L 808 598 L 808 646 Z" fill="#FAF8F1" />
+      <path d="M 608 646 L 704 514 Q 720 496 736 514 L 808 598 L 808 646 Z" fill="#C6E9D6" />
+    </g>
+    <!-- Crisp polaroid footer accent -->
+    <rect x="406" y="672" width="182" height="30" rx="15" fill="#177854" fill-opacity="0.20" />
+    <circle cx="764" cy="687" r="16" fill="#177854" />
+  </g>
+
+  <!-- Bold conversion arrow badge -->
+  <g filter="url(#badgeShadow)">
+    <circle cx="304" cy="712" r="120" fill="#FAF8F1" />
+    <circle cx="304" cy="712" r="98" fill="#177854" />
+    <path d="M 256 712 L 346 712 M 310 676 L 348 712 L 310 748" fill="none" stroke="#FAF8F1" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>
